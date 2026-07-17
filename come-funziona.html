@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<!-- ALALI · guida "come funziona" per Eugenio · v1.3 · 16-lug-2026 -->
+<!-- DEVICE-CLASS: 1 · mobile-only · disegni e numeri semplificati -->
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALALI — Come funziona</title>
+<style>
+  :root{
+    color-scheme: light;
+    --page:#f4f4f1; --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e;
+    --muted:#6b6a63; --grid:#e1e0d9; --border:rgba(11,11,11,0.10);
+    --navy:#0d366b; --navy-2:#104281; --blue:#2a78d6; --blue-soft:#cde2fb;
+    --good:#0ca30c; --good-text:#006300; --warn:#fab219; --warn-bg:#fdf3dc;
+    --warn-text:#7a5200; --crit:#d03b3b; --sabbia:#eceae4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);
+    color:var(--ink);font-size:17px;line-height:1.55;}
+  .shell{max-width:560px;margin:0 auto;padding-bottom:30px;}
+
+  header{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;padding:18px 20px 16px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .segno-h{width:34px;height:auto;flex:none;}
+  .lucina-viva{animation:pulse 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box;}
+  .wordmark{font-size:30px;font-weight:800;letter-spacing:.22em;}
+  .pulse{width:10px;height:10px;border-radius:50%;background:#7fd4ff;display:inline-block;
+    animation:pulse 2.4s ease-in-out infinite;position:relative;top:-2px;}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.72);}}
+  @media (prefers-reduced-motion: reduce){.pulse{animation:none;}}
+  .tagline{font-size:15px;opacity:.88;margin-top:2px;}
+
+  main{padding:20px 16px 10px;}
+  .intro{font-size:17.5px;color:var(--ink-2);margin-bottom:22px;line-height:1.55;}
+  .intro b{color:var(--ink);}
+
+  .passo{background:var(--surface);border:1px solid var(--border);border-radius:16px;
+    padding:18px 16px;margin-bottom:20px;box-shadow:0 1px 2px rgba(11,11,11,.04);}
+  .passo-testa{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+  .num{min-width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;
+    font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .passo h2{font-size:20px;font-weight:800;line-height:1.25;text-wrap:balance;}
+  .passo svg{width:100%;height:auto;display:block;margin:4px 0 12px;}
+  .passo p{font-size:16.5px;}
+  .passo p b{color:var(--navy);}
+
+  .tecnica{background:var(--surface);border:2px solid var(--navy);border-radius:16px;
+    padding:18px 16px;margin-bottom:20px;}
+  .tecnica h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--navy);margin-bottom:6px;}
+  .tecnica .sotto-titolo{font-size:14.5px;color:var(--ink-2);font-style:italic;margin-bottom:8px;}
+  .riga{padding:12px 0;border-bottom:1px solid var(--grid);}
+  .riga:last-child{border-bottom:none;}
+  .riga .k{font-weight:750;font-size:16px;margin-bottom:2px;}
+  .riga .v{font-size:15.5px;color:var(--ink-2);}
+
+  footer{padding:14px 16px 26px;text-align:center;color:var(--muted);
+    font-size:12.5px;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header>
+  <div class="brand">
+    <svg class="segno-h" viewBox="4 25 96 84" aria-hidden="true">
+      <path d="M14,78 C24,106 66,108 84,90" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M56,62.7 A20,20 0 0 1 64.3,71.9" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M51.9,46.5 A34,34 0 0 1 79.3,72.9" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M62.4,34.9 A48,48 0 0 1 87.6,56" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <circle class="lucina-viva" cx="46" cy="80" r="8" fill="#7fd4ff"/>
+    </svg>
+    <span class="wordmark">ALALI</span>
+  </div>
+  <div class="tagline">Come funziona — spiegato con un disegno.</div>
+</header>
+
+<main>
+  <p class="intro">Cinque passi, <b>dalla sentina al tuo telefono</b>.
+  Scorri col dito: prima il disegno, poi due righe.</p>
+
+  <!-- ============ PASSO 1 ============ -->
+  <section class="passo">
+    <div class="passo-testa"><div class="num">1</div><h2>La scatoletta a bordo</h2></div>
+    <svg viewBox="0 0 340 215" role="img" aria-label="Sezione di una barca: in basso la sentina con la pompa, sopra la scatoletta ALALI collegata alla batteria">
+      <!-- scafo in sezione -->
+      <path d="M25,28 C35,140 110,176 170,179 C230,176 305,140 315,28"
+        fill="#f7fafd" stroke="var(--navy)" stroke-width="3" stroke-linecap="round"/>
+      <!-- acqua di sentina -->
+      <path d="M126,161 Q170,174 214,161 L211,169 Q170,181 129,169 Z" fill="#9ec5f4"/>
+      <!-- pompa -->
+      <rect x="158" y="136" width="26" height="20" rx="3" fill="var(--navy-2)"/>
+      <line x1="171" y1="136" x2="171" y2="120" stroke="var(--navy-2)" stroke-width="4"/>
+      <!-- scatoletta ALALI -->
+      <rect x="86" y="88" width="58" height="36" rx="7" fill="#fff" stroke="var(--navy)" stroke-width="2.5"/>
+      <text x="112" y="111" text-anchor="middle" font-size="13" font-weight="800"
+        fill="var(--navy)" letter-spacing="1">ALALI</text>
+      <circle cx="136" cy="96" r="3.5" fill="#7fd4ff"/>
+      <!-- filo verso la pompa -->
+      <path d="M112,124 C112,142 140,148 156,148" fill="none" stroke="var(--muted)" stroke-width="2"/>
+      <!-- batteria -->
+      <rect x="216" y="94" width="42" height="28" rx="4" fill="#e8f6e8" stroke="var(--good)" stroke-width="2"/>
+      <rect x="224" y="89" width="8" height="5" fill="var(--good)"/>
+      <rect x="242" y="89" width="8" height="5" fill="var(--good)"/>
+      <text x="237" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--good-text)">12 V</text>
+      <!-- filo verso la batteria -->
+      <path d="M144,104 C170,100 190,102 214,106" fill="none" stroke="var(--muted)" stroke-width="2"/>
+      <!-- etichette -->
+      <text x="112" y="78" text-anchor="middle" font-size="16" fill="var(--ink)">la scatoletta</text>
+      <text x="196" y="152" font-size="16" fill="var(--ink)">pompa</text>
+      <text x="170" y="202" text-anchor="middle" font-size="16" fill="var(--muted)">sentina</text>
+    </svg>
+    <p>Una scatoletta stagna, grande come un mazzo di carte, montata vicino alla pompa.
+    Si collega alla <b>batteria dei servizi</b> e consuma meno di una lampadina di via.
+    Sente sei cose: quante volte la pompa parte, per quanto, quanta corrente tira,
+    se l'acqua sale oltre il livello, com'è messa la batteria — e <b>la temperatura
+    del vano motore</b>, perché il fuoco a bordo parte quasi sempre lì.</p>
+  </section>
+
+  <!-- ============ PASSO 2 ============ -->
+  <section class="passo">
+    <div class="passo-testa"><div class="num">2</div><h2>La SIM dentro — niente internet di bordo</h2></div>
+    <svg viewBox="0 0 340 190" role="img" aria-label="La scatoletta con la SIM manda il segnale a un'antenna sulla costa">
+      <!-- scatoletta con SIM -->
+      <rect x="28" y="58" width="76" height="54" rx="9" fill="#fff" stroke="var(--navy)" stroke-width="2.5"/>
+      <text x="66" y="76" text-anchor="middle" font-size="11.5" font-weight="800"
+        fill="var(--navy)" letter-spacing="1">ALALI</text>
+      <!-- SIM -->
+      <path d="M48,84 h24 a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -3,3 h-30 a3,3 0 0 1 -3,-3 v-8 z"
+        fill="#f6cf5d" stroke="#a07d1c" stroke-width="1.5"/>
+      <rect x="52" y="89" width="10" height="8" rx="1.5" fill="none" stroke="#a07d1c" stroke-width="1.2"/>
+      <text x="28" y="136" font-size="16" fill="var(--ink)">la SIM, come in un telefono</text>
+      <!-- antenna remota su cavo -->
+      <path d="M92,58 C92,44 99,38 103,34" fill="none" stroke="var(--navy)" stroke-width="2"/>
+      <ellipse cx="106" cy="31" rx="7" ry="5" fill="var(--navy)"/>
+      <text x="96" y="24" text-anchor="end" font-size="14" fill="var(--ink)">l'antenna, in alto</text>
+      <!-- onde -->
+      <path d="M112,38 a26,26 0 0 1 0,44" fill="none" stroke="var(--blue)" stroke-width="2.5" opacity=".85"/>
+      <path d="M126,30 a40,40 0 0 1 0,60" fill="none" stroke="var(--blue)" stroke-width="2.5" opacity=".5"/>
+      <path d="M140,22 a54,54 0 0 1 0,76" fill="none" stroke="var(--blue)" stroke-width="2.5" opacity=".28"/>
+      <!-- costa -->
+      <path d="M196,158 Q262,124 336,152 L336,170 L196,170 Z" fill="var(--sabbia)"/>
+      <!-- traliccio -->
+      <line x1="262" y1="140" x2="254" y2="52" stroke="var(--ink-2)" stroke-width="2.5"/>
+      <line x1="262" y1="140" x2="270" y2="52" stroke="var(--ink-2)" stroke-width="2.5"/>
+      <line x1="256" y1="76" x2="268" y2="76" stroke="var(--ink-2)" stroke-width="2"/>
+      <line x1="255" y1="98" x2="269" y2="98" stroke="var(--ink-2)" stroke-width="2"/>
+      <line x1="254" y1="120" x2="270" y2="120" stroke="var(--ink-2)" stroke-width="2"/>
+      <circle cx="262" cy="46" r="4.5" fill="var(--blue)"/>
+      <path d="M244,36 a24,24 0 0 1 0,22" fill="none" stroke="var(--blue)" stroke-width="2" opacity=".5" transform="rotate(180 244 47)"/>
+      <text x="255" y="186" text-anchor="middle" font-size="16" fill="var(--muted)">l'antenna sulla costa</text>
+    </svg>
+    <p>Dentro c'è una <b>SIM, come quella di un telefono</b>. La barca non ha bisogno di
+    internet, né del wifi del porto: la scatoletta manda da sola i suoi messaggini sulla
+    rete cellulare — brevi come un SMS. E siccome in sala macchine il segnale fatica,
+    <b>la scatoletta sta giù ma l'antenna sale</b>: un cavo di qualche metro la porta
+    dove il segnale è pieno. Se la rete sparisce per un'ora, i dati aspettano in memoria
+    e partono appena torna.</p>
+  </section>
+
+  <!-- ============ PASSO 3 ============ -->
+  <section class="passo">
+    <div class="passo-testa"><div class="num">3</div><h2>Il cervello che impara ogni barca</h2></div>
+    <svg viewBox="0 0 340 205" role="img" aria-label="Un faro riceve i messaggi delle barche e impara la normalità di ognuna">
+      <!-- fasci di luce -->
+      <polygon points="170,64 52,26 52,60" fill="var(--warn-bg)"/>
+      <polygon points="170,64 288,26 288,60" fill="var(--warn-bg)"/>
+      <!-- faro -->
+      <polygon points="162,80 178,80 184,148 156,148" fill="#fff" stroke="var(--navy)" stroke-width="2.5"/>
+      <rect x="160" y="96" width="18" height="9" fill="var(--navy)" opacity=".9"/>
+      <rect x="158" y="122" width="21" height="9" fill="var(--navy)" opacity=".9"/>
+      <rect x="160" y="62" width="20" height="15" rx="2" fill="var(--warn)" stroke="var(--navy)" stroke-width="2"/>
+      <polygon points="158,62 182,62 170,50" fill="var(--navy)"/>
+      <rect x="150" y="148" width="40" height="7" rx="2" fill="var(--navy)"/>
+      <!-- barche -->
+      <path d="M34,178 q17,15 36,0 l-5,9 h-27 z" fill="var(--navy-2)"/>
+      <line x1="52" y1="176" x2="52" y2="158" stroke="var(--navy-2)" stroke-width="2.5"/>
+      <path d="M148,184 q17,15 36,0 l-5,9 h-27 z" fill="var(--navy-2)"/>
+      <line x1="166" y1="182" x2="166" y2="164" stroke="var(--navy-2)" stroke-width="2.5"/>
+      <path d="M262,178 q17,15 36,0 l-5,9 h-27 z" fill="var(--navy-2)"/>
+      <line x1="280" y1="176" x2="280" y2="158" stroke="var(--navy-2)" stroke-width="2.5"/>
+      <!-- messaggi tratteggiati verso il faro -->
+      <path d="M60,156 C90,120 120,100 152,90" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 5"/>
+      <path d="M168,160 C169,140 170,120 170,108" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 5"/>
+      <path d="M276,154 C250,120 220,100 188,90" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 5"/>
+      <text x="170" y="22" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">il cervello di ALALI</text>
+    </svg>
+    <p>I messaggini di tutte le barche arrivano al cervello di ALALI, che vive su internet
+    — non a bordo. Il cervello <b>impara la normalità di ogni barca</b> — per esempio
+    la GIOBBE: la pompa parte 5–7 volte al giorno — e confronta ogni giorno con la sua
+    storia. Quando qualcosa esce dal solito e non rientra, decide di parlare.</p>
+  </section>
+
+  <!-- ============ PASSO 4 ============ -->
+  <section class="passo">
+    <div class="passo-testa"><div class="num">4</div><h2>Il sussurro, a te per primo</h2></div>
+    <svg viewBox="0 0 340 215" role="img" aria-label="Un telefono con il sussurro di ALALI: la pompa di GIOBBE fatica">
+      <rect x="108" y="12" width="124" height="188" rx="20" fill="#fff" stroke="var(--ink)" stroke-width="3"/>
+      <rect x="118" y="28" width="104" height="156" rx="9" fill="var(--page)"/>
+      <line x1="156" y1="20" x2="184" y2="20" stroke="var(--grid)" stroke-width="3" stroke-linecap="round"/>
+      <!-- card sussurro -->
+      <rect x="126" y="52" width="88" height="82" rx="9" fill="var(--warn-bg)"/>
+      <rect x="126" y="52" width="5" height="82" rx="2.5" fill="var(--warn)"/>
+      <text x="138" y="72" font-size="12" font-weight="800" fill="var(--ink)">🔔 GIOBBE</text>
+      <text x="138" y="90" font-size="10.5" fill="var(--ink)">Parte il doppio</text>
+      <text x="138" y="104" font-size="10.5" fill="var(--ink)">del solito.</text>
+      <text x="138" y="122" font-size="10.5" font-weight="700" fill="var(--warn-text)">Passaci domani.</text>
+      <!-- righe sotto: quiete -->
+      <rect x="126" y="144" width="88" height="12" rx="6" fill="#e8f6e8"/>
+      <rect x="126" y="162" width="88" height="12" rx="6" fill="#e8f6e8"/>
+      <text x="170" y="212" text-anchor="middle" font-size="16" fill="var(--muted)">niente sirene: una frase</text>
+    </svg>
+    <p>E parla <b>a te, per primo</b>. Niente sirene, niente grafici: una frase che dice
+    cosa fare. All'armatore arriva solo il sereno — o la vera emergenza, con te già
+    in azione.</p>
+  </section>
+
+  <!-- ============ PASSO 5 ============ -->
+  <section class="passo">
+    <div class="passo-testa"><div class="num">5</div><h2>E se la scatoletta tace?</h2></div>
+    <svg viewBox="0 0 340 175" role="img" aria-label="Se una scatoletta smette di trasmettere, il cervello se ne accorge e avvisa">
+      <!-- scatoletta muta -->
+      <rect x="30" y="58" width="66" height="48" rx="8" fill="#f1f0ec" stroke="var(--muted)" stroke-width="2.5"/>
+      <text x="63" y="86" text-anchor="middle" font-size="11.5" font-weight="800"
+        fill="var(--muted)" letter-spacing="1">ALALI</text>
+      <path d="M104,50 a22,22 0 0 1 0,36" fill="none" stroke="var(--muted)" stroke-width="2" opacity=".4"/>
+      <path d="M116,42 a34,34 0 0 1 0,52" fill="none" stroke="var(--muted)" stroke-width="2" opacity=".25"/>
+      <line x1="100" y1="44" x2="132" y2="94" stroke="var(--crit)" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="63" y="128" text-anchor="middle" font-size="16" fill="var(--muted)">segnale sparito</text>
+      <!-- faro piccolo -->
+      <polygon points="166,86 176,86 180,126 162,126" fill="#fff" stroke="var(--navy)" stroke-width="2"/>
+      <rect x="164" y="74" width="14" height="11" rx="2" fill="var(--warn)" stroke="var(--navy)" stroke-width="1.5"/>
+      <polygon points="163,74 179,74 171,65" fill="var(--navy)"/>
+      <text x="171" y="148" text-anchor="middle" font-size="16" fill="var(--muted)">se ne accorge</text>
+      <!-- freccia verso telefono -->
+      <path d="M188,100 C202,97 212,95 224,93" fill="none" stroke="var(--navy)" stroke-width="2.5"/>
+      <polygon points="228,92 218,88 220,98" fill="var(--navy)"/>
+      <!-- telefono -->
+      <rect x="230" y="28" width="84" height="126" rx="14" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>
+      <rect x="238" y="40" width="68" height="102" rx="7" fill="var(--page)"/>
+      <rect x="243" y="58" width="58" height="64" rx="7" fill="#f1f0ec"/>
+      <text x="249" y="75" font-size="10" font-weight="700" fill="var(--ink)">Non sento</text>
+      <text x="249" y="89" font-size="10" font-weight="700" fill="var(--ink)">la GIOBBE</text>
+      <text x="249" y="103" font-size="10" font-weight="700" fill="var(--ink)">da 2 ore —</text>
+      <text x="249" y="118" font-size="10" fill="var(--ink-2)">controlla.</text>
+    </svg>
+    <p>Il silenzio non passa inosservato: se una scatoletta smette di farsi sentire —
+    batteria staccata, un guasto, il segnale che sparisce — <b>il cervello se ne accorge
+    e te lo dice</b>. Quasi sempre è la rete o un fusibile: quell'avviso vale
+    un'occhiata, non un allarme. Ma il silenzio, qui, si vede sempre.</p>
+  </section>
+
+  <!-- ============ LA TECNICA ============ -->
+  <section class="tecnica">
+    <h2>La tecnica, in piccolo</h2>
+    <div class="sotto-titolo">Per chi vuole sapere cosa c'è sotto.</div>
+
+    <div class="riga"><div class="k">Corrente e consumo</div>
+      <div class="v">La scatoletta prende i 12 V dalla batteria dei servizi. In media
+      consuma quasi niente; quando trasmette, per qualche secondo, tira quanto una
+      lampadina — poi torna a dormire. Sulla giornata, molto meno di una luce di via.
+      E si sorveglia da sola: se la batteria scende, ti avvisa prima di diventare
+      lei il problema.</div></div>
+
+    <div class="riga"><div class="k">I sensori</div>
+      <div class="v">Una pinza che si apre e si chiude attorno a uno dei due fili della
+      pompa (il positivo) — niente tagli, niente giunte. Conta partenze, durata e
+      corrente. Una sonda in sentina sente l'acqua oltre soglia. E una sonda di
+      temperatura nel vano motore sente il caldo anomalo — a motore spento — prima
+      del fumo: gli incendi elettrici, i più frequenti a bordo, scaldano prima
+      di bruciare.</div></div>
+
+    <div class="riga"><div class="k">La SIM</div>
+      <div class="v">Multi-operatore: si aggancia alla rete col segnale migliore, come
+      un telefono all'estero. Traffico piccolissimo: in un mese, meno di una foto.</div></div>
+
+    <div class="riga"><div class="k">L'antenna</div>
+      <div class="v">La scatoletta resta vicino alla pompa, ma l'antenna sale su 3–5
+      metri di cavo, sopra la linea di galleggiamento: sotto coperta basta, la
+      vetroresina lascia passare il segnale. Sugli scafi in metallo, che lo bloccano,
+      esce all'aperto. E l'installazione si chiude solo dopo aver <b>misurato</b> il
+      segnale: se non basta, si sposta l'antenna finché basta.</div></div>
+
+    <div class="riga"><div class="k">Perché la SIM e non il wifi</div>
+      <div class="v">La barca non deve dipendere dal wifi di nessuno: la SIM è la linea
+      principale. E se un giorno a bordo ci fosse internet, la SIM resta comunque —
+      come riserva.</div></div>
+
+    <div class="riga"><div class="k">Se manca il segnale</div>
+      <div class="v">La scatoletta ha memoria: conserva i dati e li spedisce appena la
+      rete torna. E se tace troppo a lungo, il cervello avvisa te.</div></div>
+
+    <div class="riga"><div class="k">Il cervello</div>
+      <div class="v">Vive su internet, riceve i messaggi di tutte le barche e archivia
+      tutto nel libretto — un registro dove si aggiunge soltanto: quello che è scritto
+      resta scritto, come sul giornale di bordo. Non si corregge, semmai si annota
+      dopo. Da lì nascono i sussurri e i report.</div></div>
+
+    <div class="riga"><div class="k">I dati</div>
+      <div class="v">Sono della barca e di chi la cura: li vedete tu e l'armatore.
+      Chi tiene in piedi ALALI li custodisce per farla funzionare — non li vende
+      e non li mostra a nessun altro.</div></div>
+  </section>
+</main>
+
+<footer>
+  ALALI · come funziona, spiegato con un disegno · numeri semplificati<br>
+  <span id="ver">guida v1.5 · 16-lug-2026</span>
+</footer>
+</div>
+</body>
+</html>

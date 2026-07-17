@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<!-- ALALI · demo per Eugenio · v0.1 · 16-lug-2026 -->
+<!-- DEVICE-CLASS: 3 · dual (mobile-first) · dati interamente simulati -->
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALALI — la sentinella delle tue barche</title>
+<style>
+  :root{
+    color-scheme: light;
+    --page:#f4f4f1;
+    --surface:#fcfcfb;
+    --ink:#0b0b0b;
+    --ink-2:#52514e;
+    --muted:#6b6a63;
+    --grid:#e1e0d9;
+    --baseline:#c3c2b7;
+    --border:rgba(11,11,11,0.10);
+    --navy:#0d366b;
+    --navy-2:#104281;
+    --blue:#2a78d6;
+    --blue-soft:#cde2fb;
+    --good:#0ca30c;
+    --good-text:#006300;
+    --warn:#fab219;
+    --warn-bg:#fdf3dc;
+    --warn-text:#7a5200;
+    --crit:#d03b3b;
+    --crit-bg:#fbe9e9;
+    --crit-text:#8f2323;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--page);
+    color:var(--ink);
+    font-size:17px;
+    line-height:1.5;
+  }
+  .shell{max-width:560px;margin:0 auto;min-height:100vh;background:var(--page);
+    display:flex;flex-direction:column;}
+
+  /* ---------- header ---------- */
+  header{
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;padding:18px 20px 16px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .segno-h{width:34px;height:auto;flex:none;}
+  .lucina-viva{animation:pulse 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box;}
+  .wordmark{font-size:30px;font-weight:800;letter-spacing:.22em;}
+  .pulse{width:10px;height:10px;border-radius:50%;background:#7fd4ff;
+    display:inline-block;animation:pulse 2.4s ease-in-out infinite;position:relative;top:-2px;}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.72);}}
+  .tagline{font-size:14.5px;opacity:.85;margin-top:2px;letter-spacing:.02em;}
+  .demo-badge{margin-top:10px;display:inline-block;font-size:12.5px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    padding:3px 10px;border-radius:99px;letter-spacing:.04em;}
+
+  /* ---------- viste ---------- */
+  main{flex:1;padding:18px 16px 112px;}
+  .vista{display:none;}
+  .vista.attiva{display:block;animation:fadein .25s ease;}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  .saluto{font-size:21px;font-weight:700;margin-bottom:2px;}
+  .sottosaluto{color:var(--ink-2);font-size:15.5px;margin-bottom:16px;}
+
+  /* ---------- card barca ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(11,11,11,.04);
+  }
+  .card.attenzione{border:2px solid var(--warn);}
+  .card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .nome-barca{font-size:23px;font-weight:800;letter-spacing:.06em;}
+  .ormeggio{color:var(--muted);font-size:15px;font-weight:400;letter-spacing:.02em;margin-left:6px;}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;
+    padding:5px 12px;border-radius:99px;white-space:nowrap;}
+  .pill.ok{background:#e8f6e8;color:var(--good-text);}
+  .pill.warn{background:var(--warn-bg);color:var(--warn-text);}
+  .dati-riga{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;color:var(--ink-2);font-size:15px;}
+  .dati-riga b{color:var(--ink);font-weight:650;}
+  .contatto{margin-top:8px;color:var(--muted);font-size:14.5px;}
+
+  .sussurro-mini{
+    margin-top:12px;background:var(--warn-bg);border-radius:10px;padding:12px 14px;
+    font-size:15.5px;color:var(--ink);
+  }
+  .sussurro-mini b{color:var(--warn-text);}
+  .btn{
+    display:block;width:100%;margin-top:12px;padding:17px;border:none;border-radius:12px;
+    background:var(--navy);color:#fff;font-size:18px;font-weight:700;cursor:pointer;
+    font-family:inherit;min-height:56px;
+  }
+  .btn:active{transform:scale(.99);}
+  .btn.secondario{background:var(--surface);color:var(--navy);border:1.5px solid var(--navy);}
+
+  /* ---------- home ---------- */
+  .home-palco{text-align:center;padding:24px 0 8px;}
+  .segno-home{width:132px;height:auto;}
+  .home-titolo{font-size:34px;font-weight:800;letter-spacing:.24em;color:var(--navy);margin-top:10px;}
+  .home-sotto{color:var(--ink-2);font-size:15.5px;margin-top:4px;}
+  .home-stato{display:flex;align-items:center;gap:10px;border-radius:12px;padding:15px 16px;
+    margin-top:12px;font-size:16.5px;cursor:pointer;min-height:56px;border:1.5px solid transparent;}
+  .home-stato.ok{background:#e8f6e8;color:var(--good-text);}
+  .home-stato.warn{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn);}
+  .home-stato b{color:inherit;}
+  .home-nota{margin-top:18px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5;}
+
+  /* ---------- scheda ---------- */
+  .scheda-testa{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;}
+  .stabs{display:flex;gap:6px;margin-bottom:14px;}
+  .stab{flex:1;padding:12px 2px;border-radius:10px;border:1.5px solid var(--border);
+    background:var(--surface);font-family:inherit;font-weight:700;font-size:14.5px;
+    color:var(--ink-2);min-height:48px;cursor:pointer;}
+  .stab.attivo{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .stpannello{display:none;}
+  .stpannello.attivo{display:block;animation:fadein .2s ease;}
+  .sussurro{
+    background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:12px;
+    padding:16px;margin-bottom:16px;
+  }
+  .sussurro h3{font-size:14px;letter-spacing:.08em;color:var(--warn-text);
+    text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:7px;}
+  .sussurro p{font-size:17px;line-height:1.55;}
+  .sussurro .nota{margin-top:10px;font-size:13.5px;color:var(--ink-2);font-style:italic;}
+
+  .blocco{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:16px;margin-bottom:16px;}
+  .blocco h3{font-size:14px;letter-spacing:.08em;color:var(--ink-2);
+    text-transform:uppercase;margin-bottom:12px;}
+  .blocco .sotto{font-size:13.5px;color:var(--muted);margin-top:8px;}
+
+  /* grafico */
+  #grafico{width:100%;height:auto;display:block;}
+  .tooltip{
+    position:fixed;background:var(--ink);color:#fff;font-size:13.5px;
+    padding:6px 10px;border-radius:8px;pointer-events:none;opacity:0;
+    transition:opacity .12s;z-index:50;white-space:nowrap;
+  }
+  details{margin-top:10px;}
+  summary{cursor:pointer;color:var(--navy);font-size:16px;font-weight:650;padding:12px 0;}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px;}
+  td,th{padding:4px 6px;text-align:right;border-bottom:1px solid var(--grid);
+    font-variant-numeric:tabular-nums;}
+  td:first-child,th:first-child{text-align:left;}
+  th{color:var(--ink-2);font-weight:600;}
+
+  /* stat tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .tile{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:12px 10px;}
+  .tile .lbl{font-size:14px;color:var(--ink-2);line-height:1.3;}
+  .tile .val{font-size:22px;font-weight:750;margin-top:3px;}
+  .tile .delta{font-size:14px;font-weight:650;margin-top:2px;}
+  .delta.male{color:var(--crit-text);}
+  .delta.bene{color:var(--good-text);}
+
+  /* libretto */
+  .voce{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--grid);}
+  .voce:last-child{border-bottom:none;}
+  .voce .data{min-width:52px;color:var(--muted);font-size:13.5px;padding-top:2px;
+    font-variant-numeric:tabular-nums;}
+  .chip{display:inline-block;font-size:13.5px;font-weight:700;letter-spacing:.05em;
+    padding:2px 10px;border-radius:99px;margin-bottom:3px;}
+  .chip.alali{background:var(--blue-soft);color:var(--navy);}
+  .chip.eugenio{background:#eceae4;color:var(--ink-2);}
+  .voce .testo{font-size:15px;line-height:1.45;}
+  .voce.allerta .testo{color:var(--warn-text);font-weight:600;}
+
+  /* scadenze e documenti */
+  .scad{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:13px 0;border-bottom:1px solid var(--grid);min-height:52px;}
+  .scad:last-of-type{border-bottom:none;}
+  .scad .doc{font-size:16px;font-weight:650;}
+  .scad .cad{font-size:13.5px;color:var(--ink-2);margin-top:1px;}
+  .scad .quando{text-align:right;white-space:nowrap;}
+  .scad .quando b{display:block;font-size:15.5px;color:var(--ink);}
+  .scad .stato{font-size:14px;font-weight:650;}
+  .scad .stato.ok{color:var(--good-text);}
+  .scad .stato.presto{color:var(--warn-text);}
+  .scad.ambra{background:var(--warn-bg);border-radius:10px;padding:13px 12px;
+    margin:0 -4px 4px;border-bottom:none;}
+
+  /* report */
+  .report{background:#f4f8fd;border:1px dashed var(--blue);border-radius:12px;
+    padding:14px;font-size:15px;line-height:1.6;}
+  .report b{color:var(--navy);}
+
+  /* ---------- la storia ---------- */
+  .storia-intro{font-size:16.5px;color:var(--ink-2);margin-bottom:16px;line-height:1.55;}
+  .beat{margin-bottom:18px;display:none;}
+  .beat.mostrato{display:block;animation:fadein .5s ease;}
+  .beat .giorno{font-size:14.5px;font-weight:800;letter-spacing:.1em;color:var(--muted);
+    text-transform:uppercase;margin-bottom:8px;}
+  .esito{border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:15.5px;line-height:1.5;}
+  .esito .chi{font-size:12px;font-weight:800;letter-spacing:.08em;display:block;margin-bottom:3px;}
+  .esito.con{background:var(--surface);border-left:4px solid var(--blue);}
+  .esito.con .chi{color:var(--navy);}
+  .esito.senza{background:#f1f0ec;border-left:4px solid var(--baseline);color:var(--ink-2);}
+  .esito.senza .chi{color:var(--muted);}
+  .esito.buono{background:#e8f6e8;border-left-color:var(--good);}
+  .esito.buono .chi{color:var(--good-text);}
+  .esito.tragedia{background:var(--crit-bg);border-left-color:var(--crit);color:var(--crit-text);}
+  .esito.tragedia .chi{color:var(--crit-text);}
+  .chiusura{display:none;text-align:center;padding:22px 10px 8px;}
+  .chiusura.mostrato{display:block;animation:fadein .8s ease;}
+  .chiusura .frase{font-size:20px;font-weight:750;line-height:1.4;}
+  .chiusura .stat{margin-top:14px;font-size:14.5px;color:var(--ink-2);}
+  .chiusura .stat b{color:var(--ink);}
+  .fuoco{margin-top:26px;text-align:left;background:var(--surface);
+    border:1px solid var(--border);border-left:5px solid var(--crit);
+    border-radius:12px;padding:16px;}
+  .fuoco h3{font-size:15px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--crit-text);margin-bottom:8px;}
+  .fuoco p{font-size:16px;line-height:1.5;}
+  .fuoco .esito{margin-top:12px;}
+  .fuoco .nota-fuoco{margin-top:10px;font-size:14px;color:var(--ink-2);font-style:italic;}
+
+  /* ---------- vista armatore ---------- */
+  .frame{border:2px solid var(--border);border-radius:16px;overflow:hidden;
+    background:var(--surface);margin-bottom:10px;}
+  .frame-testa{background:#eceae4;color:var(--ink-2);font-size:13px;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;}
+  .frame-corpo{padding:16px;}
+  .pill.blu{background:#e3edfa;color:var(--navy);}
+  .verdetto{font-size:24px;font-weight:800;margin:6px 0 4px;}
+  .verdetto.calmo{color:var(--navy);}
+  .verdetto.notte{color:#fff;}
+  .firma{font-size:15.5px;color:var(--ink-2);}
+  .firma b{color:var(--ink);}
+  .frame.notte-frame .frame-corpo{background:linear-gradient(165deg,#0a2447,#0d366b);color:#e8eef7;}
+  .frame.notte-frame .firma{color:#b9c9e0;}
+  .frame.notte-frame .firma b{color:#fff;}
+  .frame.rossa-frame{border-color:var(--crit);}
+  .frame.rossa-frame .frame-testa{background:var(--crit-bg);color:var(--crit-text);}
+  .per-te{font-size:14.5px;color:var(--ink-2);font-style:italic;line-height:1.5;
+    margin:0 4px 22px;}
+  .per-te b{color:var(--ink);font-style:normal;}
+  .citazione{text-align:center;font-size:19px;font-weight:750;line-height:1.45;
+    padding:10px 8px 4px;}
+  .citazione small{display:block;font-size:14px;font-weight:400;color:var(--ink-2);
+    margin-top:10px;font-style:italic;}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;bottom:0;left:0;right:0;z-index:40;
+    background:var(--surface);border-top:1px solid var(--border);
+    display:flex;justify-content:center;
+    padding-bottom:env(safe-area-inset-bottom,0);
+  }
+  .nav-inner{display:flex;width:100%;max-width:560px;}
+  nav button{
+    flex:1;padding:12px 4px 14px;border:none;background:none;cursor:pointer;
+    font-family:inherit;font-size:15.5px;font-weight:650;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;gap:3px;min-height:70px;
+  }
+  nav button .ico{font-size:27px;line-height:1;}
+  nav button.attivo{color:var(--navy);}
+  nav button.attivo .ico{transform:scale(1.08);}
+  nav .dot-warn{position:absolute;margin-left:26px;margin-top:-2px;width:9px;height:9px;
+    border-radius:50%;background:var(--warn);border:2px solid var(--surface);}
+
+  footer{padding:18px 16px 128px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;}
+
+  .toast{
+    position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;
+    font-size:14.5px;opacity:0;transition:all .3s;z-index:60;max-width:88%;text-align:center;
+  }
+  .toast.su{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header>
+  <div class="brand" onclick="vai('home')" style="cursor:pointer;" title="Torna all'inizio">
+    <svg class="segno-h" viewBox="4 25 96 84" aria-hidden="true">
+      <path d="M14,78 C24,106 66,108 84,90" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M56,62.7 A20,20 0 0 1 64.3,71.9" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M51.9,46.5 A34,34 0 0 1 79.3,72.9" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M62.4,34.9 A48,48 0 0 1 87.6,56" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <circle class="lucina-viva" cx="46" cy="80" r="8" fill="#7fd4ff"/>
+    </svg>
+    <span class="wordmark">ALALI</span>
+  </div>
+  <div class="tagline">Ti dice da terra quale barca sta per darti problemi — prima che sia un guaio.</div>
+  <div class="demo-badge">DEMO · tutti i dati sono simulati</div>
+</header>
+
+<main>
+
+  <!-- ============ VISTA 0 · HOME ============ -->
+  <section class="vista attiva" id="v-home">
+    <div class="home-palco">
+      <svg class="segno-home" viewBox="4 25 96 84" role="img" aria-label="Il segno di ALALI">
+        <path d="M14,78 C24,106 66,108 84,90" fill="none" stroke="var(--navy)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M56,62.7 A20,20 0 0 1 64.3,71.9" fill="none" stroke="var(--navy)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M51.9,46.5 A34,34 0 0 1 79.3,72.9" fill="none" stroke="var(--navy)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M62.4,34.9 A48,48 0 0 1 87.6,56" fill="none" stroke="var(--navy)" stroke-width="7" stroke-linecap="round"/>
+        <circle class="lucina-viva" cx="46" cy="80" r="7" fill="#7fd4ff" stroke="var(--navy)" stroke-width="3"/>
+      </svg>
+      <div class="home-titolo">ALALI</div>
+      <div class="home-sotto">Porto di Lavagna · giovedì 16 luglio, ore 07:12</div>
+    </div>
+
+    <div class="home-stato ok" onclick="vai('flotta')">✓&nbsp;
+      <span><b>3 barche tranquille</b> — MAGIE, ITAMA, PACCA</span></div>
+    <div class="home-stato warn" onclick="vai('scheda')">⚠&nbsp;
+      <span><b>GIOBBE ha bisogno di te</b> — la pompa lavora il doppio</span></div>
+
+    <button class="btn" onclick="vai('flotta')">⚓ Apri la flotta</button>
+
+    <p class="home-nota">ALALI veglia su pompe, fuoco, batterie e scadenze —
+    e ti disturba solo quando serve.</p>
+  </section>
+
+  <!-- ============ VISTA 1 · FLOTTA ============ -->
+  <section class="vista" id="v-flotta">
+    <div class="saluto">Buongiorno, Eugenio.</div>
+    <div class="sottosaluto">Giovedì 16 luglio · ore 07:12 · Porto di Lavagna<br>3 barche tranquille, 1 da vedere.</div>
+
+    <div class="card attenzione">
+      <div class="card-top">
+        <div class="nome-barca">GIOBBE<span class="ormeggio">ormeggio B-14</span></div>
+        <span class="pill warn">⚠ Da vedere</span>
+      </div>
+      <div class="dati-riga">
+        <span>Pompa: <b>14 cicli</b> /24 h</span>
+        <span>Batteria: <b>12,6 V</b></span>
+        <span>Vano motore: <b>31 °C</b></span>
+      </div>
+      <div class="sussurro-mini">
+        <b>La pompa sta lavorando il doppio del solito,</b> e ogni ciclo dura quasi
+        il doppio. La batteria è a posto: non è lei. Passaci oggi o domani.
+      </div>
+      <button class="btn" onclick="vai('scheda')">Apri la scheda di GIOBBE →</button>
+      <div class="contatto">Ultimo contatto: 4 minuti fa</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="nome-barca">MAGIE<span class="ormeggio">ormeggio A-03</span></div>
+        <span class="pill ok">✓ Tutto bene</span>
+      </div>
+      <div class="dati-riga">
+        <span>Pompa: <b>3 cicli</b> /24 h</span>
+        <span>Batteria: <b>12,8 V</b></span>
+        <span>Vano motore: <b>29 °C</b></span>
+      </div>
+      <div class="contatto">Ultimo contatto: 6 minuti fa</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="nome-barca">ITAMA<span class="ormeggio">ormeggio C-21</span></div>
+        <span class="pill ok">✓ Tutto bene</span>
+      </div>
+      <div class="dati-riga">
+        <span>Pompa: <b>5 cicli</b> /24 h</span>
+        <span>Batteria: <b>12,7 V</b></span>
+        <span>Vano motore: <b>30 °C</b></span>
+      </div>
+      <div class="contatto">Ultimo contatto: 3 minuti fa</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="nome-barca">PACCA<span class="ormeggio">ormeggio B-02</span></div>
+        <span class="pill ok">✓ Tutto bene</span>
+      </div>
+      <div class="dati-riga">
+        <span>Pompa: <b>2 cicli</b> /24 h</span>
+        <span>Batteria: <b>13,4 V</b> (in carica da banchina)</span>
+        <span>Vano motore: <b>28 °C</b></span>
+      </div>
+      <div class="contatto">Ultimo contatto: 5 minuti fa</div>
+    </div>
+
+    <p style="color:var(--muted);font-size:13.5px;margin-top:14px;text-align:center;">
+      L'elenco si mette in ordine da solo: prima la barca che ha bisogno di te.
+    </p>
+  </section>
+
+  <!-- ============ VISTA 2 · SCHEDA GIOBBE ============ -->
+  <section class="vista" id="v-scheda">
+    <div class="scheda-testa">
+      <div class="nome-barca">GIOBBE<span class="ormeggio">Lavagna · B-14</span></div>
+      <span style="color:var(--muted);font-size:14px;">aggiornata 4 minuti fa</span>
+    </div>
+
+    <div class="stabs">
+      <button class="stab attivo" id="stab-oggi" onclick="schedaTab('oggi')">Oggi</button>
+      <button class="stab" id="stab-pompa" onclick="schedaTab('pompa')">Pompa</button>
+      <button class="stab" id="stab-libretto" onclick="schedaTab('libretto')">Libretto</button>
+      <button class="stab" id="stab-doc" onclick="schedaTab('doc')">Documenti</button>
+    </div>
+
+    <div class="stpannello attivo" id="st-oggi">
+    <div class="sussurro">
+      <h3>🔔 Il sussurro di stamattina</h3>
+      <p>La pompa di sentina ha lavorato <b>14 volte nelle ultime 24 ore</b> — il doppio
+      del suo solito. E ogni ciclo dura quasi il doppio: <b>38 secondi contro 21</b>.
+      La batteria è a posto, quindi non è lei. O entra più acqua del solito, o la pompa
+      comincia a faticare — e stavolta i numeri dicono tutt'e due. <b>Passaci oggi o domani.</b></p>
+      <p class="nota">A occhio, in sentina, questo ancora non si vede: per questo conto i cicli.
+      Un picco di un giorno rientra da solo e non ti disturbo — questa salita dura da più di
+      una settimana e non rientra.</p>
+    </div>
+
+    <div class="tiles">
+      <div class="tile">
+        <div class="lbl">Durata media ciclo</div>
+        <div class="val">38 s</div>
+        <div class="delta male">▲ era 21 s</div>
+      </div>
+      <div class="tile">
+        <div class="lbl">Corrente assorbita</div>
+        <div class="val">3,1 A</div>
+        <div class="delta male">▲ era 2,4 A</div>
+      </div>
+      <div class="tile">
+        <div class="lbl">Batteria servizi</div>
+        <div class="val">12,6 V</div>
+        <div class="delta bene">✓ in regola</div>
+      </div>
+      <div class="tile">
+        <div class="lbl">Vano motore</div>
+        <div class="val">31 °C</div>
+        <div class="delta bene">✓ nella norma</div>
+      </div>
+    </div>
+    </div>
+
+    <div class="stpannello" id="st-pompa">
+    <div class="blocco">
+      <h3>Cicli pompa al giorno — ultimi 30 giorni</h3>
+      <svg id="grafico" viewBox="0 0 340 190" role="img"
+        aria-label="Grafico dei cicli pompa al giorno negli ultimi 30 giorni: stabile intorno a 6, in salita fino a 14 negli ultimi giorni"></svg>
+      <div class="sotto">GIOBBE ha il premistoppa classico, che gocciola da sempre: la sua
+      normalità è <b>5–7 cicli</b> al giorno. Da più di una settimana la curva sale e non
+      rientra. Tocca il grafico per il dettaglio dei giorni.</div>
+      <details>
+        <summary>Vedi i numeri giorno per giorno</summary>
+        <table id="tabella-cicli"><thead><tr><th>Giorno</th><th>Cicli</th></tr></thead><tbody></tbody></table>
+      </details>
+    </div>
+    </div>
+
+    <div class="stpannello" id="st-libretto">
+    <div class="blocco">
+      <h3>📖 Libretto di bordo</h3>
+      <div class="voce allerta">
+        <div class="data">16 lug</div>
+        <div><span class="chip alali">ALALI</span>
+          <div class="testo">⚠ 14 cicli nelle ultime 24 ore (media: 6). Sussurro inviato a Eugenio.</div></div>
+      </div>
+      <div class="voce">
+        <div class="data">13 lug</div>
+        <div><span class="chip alali">ALALI</span>
+          <div class="testo">I cicli salgono da tre giorni: 10 → 11 → 12. Sotto osservazione.</div></div>
+      </div>
+      <div class="voce">
+        <div class="data">5 lug</div>
+        <div><span class="chip eugenio">EUGENIO</span>
+          <div class="testo">Visita a bordo: ormeggi, parabordi e sentina controllati. Tutto in ordine.</div></div>
+      </div>
+      <div class="voce">
+        <div class="data">30 giu</div>
+        <div><span class="chip eugenio">EUGENIO</span>
+          <div class="testo">Controllo cinghia e livelli. Sentina asciutta.</div></div>
+      </div>
+      <div class="voce">
+        <div class="data">23 giu</div>
+        <div><span class="chip alali">ALALI</span>
+          <div class="testo">Temporale notturno: 9 cicli invece dei soliti 6, tutto rientrato da solo.</div></div>
+      </div>
+      <div class="voce">
+        <div class="data">17 giu</div>
+        <div><span class="chip alali">ALALI</span>
+          <div class="testo">GIOBBE entra in ALALI. Prima settimana: impara la sua "normalità".</div></div>
+      </div>
+      <div class="sotto">Le righe di ALALI si scrivono da sole. Le tue, con una nota di dieci
+      secondi dopo la visita. A fine mese il report per l'armatore è già pronto.</div>
+    </div>
+    </div>
+
+    <div class="stpannello" id="st-doc">
+    <div class="blocco">
+      <h3>📆 Scadenze e documenti</h3>
+
+      <div class="scad ambra">
+        <div><div class="doc">Zattera di salvataggio</div>
+          <div class="cad">revisione ogni 2 anni (stazione autorizzata)</div></div>
+        <div class="quando"><b>25 ago 2026</b><span class="stato presto">⚠ fra 40 giorni</span></div>
+      </div>
+      <div class="sussurro-mini" style="margin:0 0 14px;">
+        <b>Prenota adesso:</b> d'estate le stazioni si riempiono. Le autorizzate più
+        vicine sono a Genova — Navigation's o Jonassohn; se hai la tua di fiducia,
+        ALALI se la ricorda. Fatta la revisione, la segna nel libretto e avvisa l'armatore.
+      </div>
+
+      <div class="scad">
+        <div><div class="doc">Estintori (3)</div>
+          <div class="cad">revisione annuale — fatta apr 2026</div></div>
+        <div class="quando"><b>apr 2027</b><span class="stato ok">✓ in regola</span></div>
+      </div>
+      <div class="scad">
+        <div><div class="doc">Razzi e fumogeni</div>
+          <div class="cad">validità 4 anni dalla fabbricazione</div></div>
+        <div class="quando"><b>mar 2028</b><span class="stato ok">✓ in regola</span></div>
+      </div>
+      <div class="scad">
+        <div><div class="doc">Certificato di sicurezza</div>
+          <div class="cad">visita periodica ogni 5 anni (ente tecnico, es. RINA)</div></div>
+        <div class="quando"><b>giu 2029</b><span class="stato ok">✓ in regola</span></div>
+      </div>
+      <div class="scad">
+        <div><div class="doc">Assicurazione RC</div>
+          <div class="cad">rinnovo annuale</div></div>
+        <div class="quando"><b>feb 2027</b><span class="stato ok">✓ in regola</span></div>
+      </div>
+      <div class="scad">
+        <div><div class="doc">Cassetta medica</div>
+          <div class="cad">controllo scadenze dei farmaci</div></div>
+        <div class="quando"><b>ott 2026</b><span class="stato ok">✓ in regola</span></div>
+      </div>
+
+      <div class="sotto">Qui non serve nessun sensore: le date si caricano una volta e
+      ALALI le tiene d'occhio per tutte le barche — te le ricorda due mesi prima, quando
+      prenotare è ancora comodo.</div>
+    </div>
+
+    <div class="blocco">
+      <h3>📄 Report per l'armatore — giugno</h3>
+      <div class="report">
+        <b>GIOBBE · giugno 2026</b> <i>(dal 17, suo primo mese)</i><br>
+        1 visita a bordo di Eugenio · 85 cicli pompa (nella norma) ·
+        batteria mai sotto 12,4 V · 1 temporale, nessuna conseguenza.<br>
+        In agenda: revisione zattera di salvataggio (25 agosto).<br>
+        <i>Generato automaticamente dal libretto di bordo.</i>
+      </div>
+      <button class="btn secondario" onclick="toast('Nel sistema vero: parte in PDF via WhatsApp o e-mail all\'armatore.')">Invia all'armatore</button>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ VISTA 3 · LA STORIA ============ -->
+  <section class="vista" id="v-storia">
+    <div class="saluto" style="font-size:23px;">Come finisce la storia di GIOBBE?</div>
+    <p class="storia-intro">Oggi il sussurro è arrivato. Un tocco alla volta, guarda i
+    prossimi dodici giorni nei due mondi: <b>con ALALI</b> e <b>senza</b>.</p>
+
+    <button class="btn" id="btn-play" onclick="riproduci()">▶ Inizia la storia</button>
+
+    <div id="beats" style="margin-top:20px;">
+
+      <div class="beat" data-beat="0">
+        <div class="giorno">Oggi</div>
+        <div class="esito con"><span class="chi">CON ALALI</span>
+          🔔 Il sussurro: «La pompa di GIOBBE fatica. Passa a vederla entro un paio di giorni.»</div>
+        <div class="esito senza"><span class="chi">SENZA</span>
+          Nessun avviso. Dalla banchina, a orecchio, la pompa fa il rumore di sempre.</div>
+      </div>
+
+      <div class="beat" data-beat="1">
+        <div class="giorno">Domani</div>
+        <div class="esito con"><span class="chi">CON ALALI</span>
+          Eugenio passa su GIOBBE: il premistoppa gocciola più del dovuto e la girante ha
+          sfilacci avvolti che la frenano. Un'ora di lavoro, quaranta euro di ricambi.</div>
+        <div class="esito senza"><span class="chi">SENZA</span>
+          Giro normale. Da fuori la barca è a posto — il problema è sotto il pagliolo,
+          dove a occhio non si vede niente finché l'acqua non sale.</div>
+      </div>
+
+      <div class="beat" data-beat="2">
+        <div class="giorno">Fra 3 giorni</div>
+        <div class="esito con buono"><span class="chi">CON ALALI</span>
+          ✓ I cicli tornano a 6 al giorno. GIOBBE è verde. Tutto scritto nel libretto.</div>
+        <div class="esito senza"><span class="chi">SENZA</span>
+          La pompa lavora il doppio, poi il triplo. Di notte, quando nessuno sente.</div>
+      </div>
+
+      <div class="beat" data-beat="3">
+        <div class="giorno">Fra 12 giorni</div>
+        <div class="esito con buono"><span class="chi">CON ALALI</span>
+          ✓ Nel report mensile l'armatore legge: «anomalia intercettata e risolta prima
+          del guasto». Firmato: Eugenio.</div>
+        <div class="esito senza tragedia"><span class="chi">SENZA</span>
+          Ore 03:12 — il premistoppa, a fine treccia, molla: da goccia a filo d'acqua.
+          La pompa, stanca e frenata, si blocca. L'acqua sale fino al giro del mattino:
+          pagliolo sommerso, impianti da rifare, settimane di fermo. E la telefonata
+          all'armatore che nessuno vuole fare.</div>
+      </div>
+
+    </div>
+
+    <div class="chiusura" id="chiusura">
+      <div class="frase">Stessa barca. Stessi giorni.<br>La differenza non è il sensore:<br>è saperlo prima.</div>
+      <div class="stat">Due barche su tre affondano <b>all'ormeggio</b>, non in mare aperto
+      — proprio quando non c'è nessuno a bordo <i>(statistiche assicurative BoatUS)</i>.</div>
+      <div class="stat">E a bordo ci vai sempre tu: ALALI ti dice solo <b>quando</b> vale
+      la pena andarci.</div>
+
+      <div class="fuoco">
+        <h3>🔥 E la paura più grande?</h3>
+        <p>Il fuoco — lo sai meglio di chiunque: a bordo parte quasi sempre da impianto
+        elettrico, motore o serbatoio, e non dà una seconda occasione. Per questo ALALI
+        tiene d'occhio anche <b>la temperatura del vano motore</b>, su tutte le barche.</p>
+        <div class="esito con"><span class="chi">UNA SERA, SU ITAMA</span>
+          Il vano motore si scalda — <b>col motore spento</b>: è il caricabatterie che
+          sta cuocendo un morsetto. Qui niente "domani": 🔔 «ITAMA: caldo anomalo nel
+          vano motore. Vacci adesso.» Dieci minuti, un morsetto serrato. Del fumo,
+          nemmeno l'ombra.</div>
+        <p class="nota-fuoco">Non tutti i fuochi avvisano — ma quelli elettrici, i più
+        frequenti a bordo, scaldano prima di bruciare. E per il fuoco il sussurro
+        non aspetta: diventa una chiamata.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISTA 4 · L'ARMATORE ============ -->
+  <section class="vista" id="v-armatore">
+    <div class="saluto" style="font-size:23px;">Cosa vede il tuo armatore</div>
+    <p class="storia-intro">Tu hai il quadro di lavoro; lui ha la quiete.
+    Quattro scene da mostrargli nel tuo giro.</p>
+
+    <div class="frame">
+      <div class="frame-testa">L'app del suo armatore · oggi</div>
+      <div class="frame-corpo">
+        <div class="nome-barca">GIOBBE</div>
+        <div class="verdetto calmo">✓ Tutto sotto controllo</div>
+        <div class="firma">Seguita da <b>Eugenio</b> · ultima visita a bordo: 5 luglio</div>
+        <div style="margin-top:10px;font-size:16px;">Eugenio passa domani per un controllo
+        di routine alla pompa. <b>Nulla che richieda te.</b></div>
+        <div style="margin-top:12px;font-size:14.5px;color:var(--ink-2);">
+        Vano motore nella norma · documenti in regola · zattera: se ne occupa
+        Eugenio (25 ago)</div>
+        <div class="contatto">Aggiornata 4 minuti fa</div>
+      </div>
+    </div>
+    <p class="per-te">Il tuo sussurro ambra qui non c'è: il suo armatore vede solo che
+    ci stai andando. <b>L'ambra è tua, e il merito pure.</b> Negli altri giorni dell'anno
+    qui c'è scritto: «Tutto bene a bordo».</p>
+
+    <div class="frame notte-frame">
+      <div class="frame-testa">23:47 · da Milano, una notte di libeccio</div>
+      <div class="frame-corpo">
+        <div class="verdetto notte">Burrasca su Lavagna — 40 nodi</div>
+        <div class="firma">GIOBBE: ormeggi controllati da <b>Eugenio</b> alle 18:30,
+        parabordi rinforzati.</div>
+        <div style="margin-top:10px;font-size:16px;">La pompa lavora regolare
+        (9 cicli, normale con la pioggia). Sentina sotto soglia. Tutto tenuto d'occhio.</div>
+      </div>
+    </div>
+    <p class="per-te">La notte di libeccio, da Milano: apre, legge, <b>dorme</b>.
+    E il nome che legge è il tuo.</p>
+
+    <div class="frame">
+      <div class="frame-testa">1 luglio · il report che riceve, firmato da te</div>
+      <div class="frame-corpo">
+        <div class="report" style="border:none;padding:0;background:none;">
+          <b>GIOBBE · giugno 2026</b><br>
+          1 visita a bordo di Eugenio · 85 cicli pompa (nella norma) ·
+          batteria mai sotto 12,4 V · 1 temporale, nessuna conseguenza.<br>
+          In agenda: revisione zattera di salvataggio (25 agosto).<br>
+          <i>— Eugenio</i>
+        </div>
+      </div>
+    </div>
+    <p class="per-te">Dodici messaggi l'anno, non uno di più. E in quello di luglio ci sarà
+    la riga che vale oro: <b>«anomalia alla pompa intercettata e risolta prima del guasto —
+    40 € di ricambi, zero danni»</b>. Il guasto evitato resta scritto per sempre.</p>
+
+    <div class="frame rossa-frame">
+      <div class="frame-testa">03:14 · l'unica volta che lo disturbiamo</div>
+      <div class="frame-corpo">
+        <div class="verdetto" style="color:var(--crit-text);">GIOBBE — acqua oltre soglia</div>
+        <div style="font-size:16px;margin-top:6px;">La pompa non smaltisce.
+        <b>Eugenio è già stato avvisato: sta andando in banchina.</b><br>
+        Tu non devi fare nulla. Ti aggiorniamo entro un'ora.</div>
+      </div>
+    </div>
+    <p class="per-te">Succede zero o una volta l'anno — e prima squilla il <b>tuo</b>
+    telefono, poi il suo. Quando l'app gli parla, gli dice che tu sei già in azione.</p>
+
+    <div class="citazione">«Ti disturbiamo solo se la barca è davvero in pericolo.<br>
+    Il resto lo trovi quando lo cerchi tu.»
+    <small>All'estero una sorveglianza così documentata vale il 5–15% di sconto
+    sull'assicurazione: di fatto, si paga mezza da sola.</small></div>
+  </section>
+
+</main>
+
+<footer>
+  ALALI aiuta la tua sorveglianza — non la sostituisce.<br>
+  Demo: barche, numeri, date ed eventi sono simulati; le cadenze di legge
+  (zattera, razzi, estintori, certificato) e la statistica sugli affondamenti sono reali.<br>
+  <span id="ver">demo v0.11 · 16-lug-2026</span>
+</footer>
+
+<nav>
+  <div class="nav-inner">
+    <button id="nav-flotta" onclick="vai('flotta')">
+      <span class="dot-warn"></span><span class="ico">⚓</span>Flotta</button>
+    <button id="nav-scheda" onclick="vai('scheda')">
+      <span class="ico">🛥️</span>La barca</button>
+    <button id="nav-storia" onclick="vai('storia')">
+      <span class="ico">▶</span>La storia</button>
+    <button id="nav-armatore" onclick="vai('armatore')">
+      <span class="ico">👤</span>L'armatore</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* ---------- navigazione ---------- */
+function vai(nome){
+  document.querySelectorAll('.vista').forEach(v=>v.classList.remove('attiva'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('attivo'));
+  document.getElementById('v-'+nome).classList.add('attiva');
+  const nb=document.getElementById('nav-'+nome);
+  if(nb)nb.classList.add('attivo');
+  if(nome==='scheda')schedaTab('oggi');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function schedaTab(nome){
+  document.querySelectorAll('.stpannello').forEach(p=>p.classList.remove('attivo'));
+  document.querySelectorAll('.stab').forEach(b=>b.classList.remove('attivo'));
+  document.getElementById('st-'+nome).classList.add('attivo');
+  document.getElementById('stab-'+nome).classList.add('attivo');
+}
+
+/* ---------- toast ---------- */
+let toastT=null;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('su');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('su'),3200);
+}
+
+/* ---------- dati simulati: cicli/giorno, 17-giu → 16-lug ---------- */
+const CICLI=[6,5,7,6,5,6,9,6,5,6,7,5,6,6,5,6,7,6,5,6,7,8,8,9,10,11,12,12,13,14];
+const GIORNI=(()=>{
+  const out=[],mesi=['gen','feb','mar','apr','mag','giu','lug'];
+  let g=17,m=5; /* 17 giugno */
+  for(let i=0;i<30;i++){
+    out.push(g+' '+mesi[m]);
+    g++;if(m===5&&g>30){g=1;m=6;}
+  }
+  return out;
+})();
+
+/* ---------- grafico SVG ---------- */
+(function(){
+  const svg=document.getElementById('grafico');
+  const W=340,H=190,L=30,R=6,T=14,B=26;
+  const iw=W-L-R,ih=H-T-B,n=CICLI.length,max=15;
+  const bw=Math.min(24,iw/n-2);
+  const x=i=>L+i*(iw/n)+((iw/n)-bw)/2;
+  const y=v=>T+ih-(v/max)*ih;
+  let s='';
+  /* gridlines + tick y */
+  [0,5,10,15].forEach(v=>{
+    s+=`<line x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}" stroke="${v===0?'var(--baseline)':'var(--grid)'}" stroke-width="1"/>`;
+    s+=`<text x="${L-5}" y="${y(v)+4}" text-anchor="end" font-size="14" fill="var(--muted)">${v}</text>`;
+  });
+  /* linea della normalità (media 6) + chiave in alto a sinistra (zona libera) */
+  s+=`<line x1="${L}" y1="${y(6)}" x2="${W-R}" y2="${y(6)}" stroke="var(--good)" stroke-width="1.5" opacity=".55"/>`;
+  s+=`<line x1="${L+2}" y1="${T+6}" x2="${L+20}" y2="${T+6}" stroke="var(--good)" stroke-width="2.5" opacity=".7"/>`;
+  s+=`<text x="${L+25}" y="${T+11}" font-size="14.5" font-weight="700" fill="var(--good-text)">la sua media: 6</text>`;
+  /* barre (ultimi 5 giorni = allerta, in ambra) */
+  CICLI.forEach((v,i)=>{
+    const allerta=i>=n-9;
+    const h=ih*(v/max);
+    s+=`<path d="M${x(i)},${y(0)} v${-Math.max(h-3,0)} q0,-3 3,-3 h${bw-6} q3,0 3,3 v${Math.max(h-3,0)} z"
+      fill="${allerta?'var(--warn)':'var(--blue)'}" data-i="${i}" class="barra" style="cursor:pointer"/>`;
+  });
+  /* etichetta sull'ultima barra */
+  s+=`<text x="${x(n-1)+bw/2}" y="${y(CICLI[n-1])-6}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">14</text>`;
+  /* tick x */
+  [[0,'17 giu'],[14,'1 lug'],[n-1,'oggi']].forEach(([i,lab])=>{
+    s+=`<text x="${x(i)+bw/2}" y="${H-8}" text-anchor="middle" font-size="14" fill="var(--muted)">${lab}</text>`;
+  });
+  svg.innerHTML=s;
+
+  /* tooltip al tocco */
+  const tip=document.createElement('div');tip.className='tooltip';document.body.appendChild(tip);
+  svg.addEventListener('click',e=>{
+    /* tutta la colonna è bersaglio: si calcola il giorno dalla X del tocco */
+    const rct=svg.getBoundingClientRect();
+    const xx=(e.clientX-rct.left)*(W/rct.width);
+    const i=Math.max(0,Math.min(n-1,Math.floor((xx-L)/(iw/n))));
+    tip.textContent=GIORNI[i]+' · '+CICLI[i]+' cicli';
+    tip.style.left=Math.min(e.clientX+10,window.innerWidth-130)+'px';
+    tip.style.top=(e.clientY-36)+'px';tip.style.opacity=1;
+    clearTimeout(tip._t);tip._t=setTimeout(()=>tip.style.opacity=0,2200);
+  });
+
+  /* tabella */
+  const tb=document.querySelector('#tabella-cicli tbody');
+  tb.innerHTML=CICLI.map((v,i)=>`<tr><td>${GIORNI[i]}</td><td>${v}</td></tr>`).join('');
+})();
+
+/* ---------- la storia: avanzamento manuale (un tocco = un passo, al suo ritmo) ---------- */
+let beatIdx=-1;
+function riproduci(){
+  const beats=[...document.querySelectorAll('.beat')];
+  const btn=document.getElementById('btn-play');
+  const c=document.getElementById('chiusura');
+  if(beatIdx>=beats.length && c.classList.contains('mostrato')){
+    beats.forEach(b=>b.classList.remove('mostrato'));
+    c.classList.remove('mostrato');
+    beatIdx=-1;
+  }
+  beatIdx++;
+  if(beatIdx<beats.length){
+    beats[beatIdx].classList.add('mostrato');
+    beats[beatIdx].scrollIntoView({behavior:'smooth',block:'nearest'});
+    const etichette=['Avanti: domani →','Avanti: fra 3 giorni →','Avanti: fra 12 giorni →','Vedi la differenza →'];
+    btn.textContent=etichette[beatIdx];
+  }else{
+    c.classList.add('mostrato');
+    c.scrollIntoView({behavior:'smooth',block:'nearest'});
+    btn.textContent='↻ Rivedi la storia';
+  }
+}
+</script>
+</body>
+</html>
