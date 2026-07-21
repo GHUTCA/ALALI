@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- ALALI · quadro di comando (mockup) · v2.0 · 21-lug-2026 -->
-<!-- DEVICE-CLASS: 1 · mobile-only · barca, numeri e stati simulati -->
+<!-- ALALI · quadro di comando (mockup) · v3.0 · 21-lug-2026 -->
+<!-- DEVICE-CLASS: 1 · mobile-only · barche, numeri e stati simulati -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ALALI — Quadro di GIOBBE</title>
+<title>ALALI — Quadro di banchina</title>
 <style>
   :root{
     color-scheme: light;
@@ -30,7 +30,20 @@
   .brand{display:flex;align-items:center;gap:10px;}
   .segno-h{width:32px;height:auto;flex:none;}
   .wordmark{font-size:26px;font-weight:800;letter-spacing:.22em;margin-right:-.22em;}
-  .quadro-di{margin-top:14px;display:flex;align-items:baseline;
+
+  /* ---------- la flotta ---------- */
+  .flotta{margin-top:15px;}
+  .flotta .eti{font-size:14px;color:var(--notte-testo);margin-bottom:7px;}
+  .flotta .barche{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+  .flotta button{min-height:60px;padding:8px 2px 7px;border-radius:11px;cursor:pointer;
+    font-family:inherit;background:rgba(255,255,255,.09);color:#fff;
+    border:1.5px solid rgba(255,255,255,.26);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:2px;}
+  .flotta button .nb{font-size:14.5px;font-weight:800;letter-spacing:.04em;}
+  .flotta button .sb{font-size:15px;line-height:1;}
+  .flotta button.attiva{background:var(--carta);color:var(--mare);border-color:var(--carta);}
+
+  .quadro-di{margin-top:15px;display:flex;align-items:baseline;
     justify-content:space-between;gap:10px;flex-wrap:wrap;}
   .barca{font-size:30px;font-weight:800;letter-spacing:.06em;}
   .quando{font-size:14.5px;color:var(--notte-testo);}
@@ -42,7 +55,7 @@
     color:#fff;font-size:15.5px;line-height:1.55;}
   .premessa b{color:var(--lucina);}
 
-  /* ---------- selettore scene (solo nel mockup) ---------- */
+  /* ---------- selettore momenti (solo nel mockup) ---------- */
   .scene{margin:12px 16px 0;}
   .scene .eti{font-size:14px;color:var(--notte-testo);margin-bottom:7px;}
   .scene .bottoni{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
@@ -86,6 +99,8 @@
   .strum .val{font-size:27px;font-weight:800;margin-top:7px;letter-spacing:-.01em;}
   .strum .val small{font-size:16px;font-weight:700;}
   .strum .sotto{font-size:14px;color:var(--ink-2);margin-top:2px;line-height:1.35;}
+  .strum .conf{font-size:14px;color:var(--mare);margin-top:5px;line-height:1.35;
+    background:rgba(42,120,214,.09);border-radius:8px;padding:4px 7px;}
   .strum .stato{margin-top:auto;padding-top:9px;font-size:14px;font-weight:750;}
   .stato.ok{color:var(--rada-testo);}
   .stato.att{color:var(--cera-testo);}
@@ -121,14 +136,20 @@
     <svg class="segno-h" viewBox="4 25 96 84" aria-hidden="true">
       <path d="M14,78 C24,106 66,108 84,90" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
       <path d="M56,62.7 A20,20 0 0 1 64.3,71.9" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-      <path d="M51.9,46.5 A34,34 0 0 1 79.3,72.9" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M57.1,47.9 A34,34 0 0 1 79.3,72.9" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
       <path d="M62.4,34.9 A48,48 0 0 1 87.6,56" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
       <circle cx="46" cy="80" r="8" fill="#7fd4ff"/>
     </svg>
     <span class="wordmark">ALALI</span>
   </div>
+
+  <div class="flotta">
+    <div class="eti">La flotta — tocca la barca che vuoi guardare:</div>
+    <div class="barche" id="barche"></div>
+  </div>
+
   <div class="quadro-di">
-    <span class="barca">GIOBBE</span>
+    <span class="barca" id="nomeBarca">GIOBBE</span>
     <span class="quando" id="quando">Lavagna · B-14</span>
   </div>
   <div class="chi-guarda">Quadro di banchina · Eugenio</div>
@@ -140,12 +161,12 @@
 </div>
 
 <div class="scene">
-  <div class="eti">Mockup — tocca per vedere i quattro volti del quadro:</div>
+  <div class="eti">Mockup — tocca il momento che vuoi vedere:</div>
   <div class="bottoni">
-    <button id="sc-sereno" class="attivo" onclick="scena('sereno')">Sereno</button>
-    <button id="sc-oggi" onclick="scena('oggi')">Oggi</button>
-    <button id="sc-fuoco" onclick="scena('fuoco')">Fuoco</button>
-    <button id="sc-muove" onclick="scena('muove')">Si muove</button>
+    <button id="sc-sereno" class="attivo" onclick="momento('sereno')">Sereno</button>
+    <button id="sc-oggi" onclick="momento('oggi')">Oggi</button>
+    <button id="sc-fuoco" onclick="momento('fuoco')">Fuoco</button>
+    <button id="sc-muove" onclick="momento('muove')">Si muove</button>
   </div>
 </div>
 
@@ -157,16 +178,19 @@
   Gli strumenti stanno sempre nello stesso posto, in quest'ordine: <b>l'acqua,
   l'energia, il fuoco, il mare</b>. L'occhio impara dove guardare — e quando una
   cosa brucia, quella sale in cima da sola.
+  <div class="voce-nota"><b>Il riquadro azzurro con la freccia ↔</b> è ALALI che
+  confronta questa barca con le altre tue: è così che distingue il guasto della
+  barca dal tempo che fa. Tocca un'altra barca in alto e lo verifichi tu stesso.</div>
   <div class="voce-nota">Un sensore che tace non diventa mai verde: diventa grigio
   e dice «non ti so dire». Il sereno si promette solo su dati vivi.</div>
-  <div class="voce-nota">L'armatore di GIOBBE, adesso, vede solo il sereno. La cera
-  è tua: lui la conoscerà a cose fatte, col nome di chi ci è andato.</div>
-  <button class="btn" onclick="toast('Nel sistema vero: apre il libretto di bordo di GIOBBE.')">📖 Apri il libretto di GIOBBE</button>
+  <div class="voce-nota">Gli armatori, adesso, vedono solo il sereno. La cera è tua:
+  loro la conosceranno a cose fatte, col nome di chi ci è andato.</div>
+  <button class="btn" onclick="toast('Nel sistema vero: apre il libretto di bordo di questa barca.')">📖 Apri il libretto di bordo</button>
 </div>
 
 <footer>
-  ALALI · quadro di comando (mockup) · barca, numeri e stati simulati<br>
-  <span id="ver">quadro v2.0 · 21-lug-2026</span>
+  ALALI · quadro di comando (mockup) · barche, numeri e stati simulati<br>
+  <span id="ver">quadro v3.0 · 21-lug-2026</span>
 </footer>
 </div>
 <div class="toast" id="toast"></div>
@@ -188,17 +212,12 @@ function gauge(v, min, max, testo, tono){
   </svg>`;
 }
 
-/* posto barca visto dall'alto: pontile + due finger, la barca dentro o fuori */
+/* posto barca visto dall'alto: pontile + due finger */
 function posto(dentro){
   const barca = dentro
-    ? `<g transform="translate(60,38)">
-         <path d="M-11,-13 q11,-9 22,0 v20 q-11,6 -22,0 z" fill="var(--mare)"/>
-       </g>`
-    : `<g transform="translate(96,50) rotate(28)">
-         <path d="M-11,-13 q11,-9 22,0 v20 q-11,6 -22,0 z" fill="var(--fuoco)"/>
-       </g>
-       <path d="M74,44 C84,46 92,50 100,56" fill="none" stroke="var(--fuoco)"
-         stroke-width="2.5" stroke-dasharray="4 4"/>`;
+    ? `<g transform="translate(60,38)"><path d="M-11,-13 q11,-9 22,0 v20 q-11,6 -22,0 z" fill="var(--mare)"/></g>`
+    : `<g transform="translate(96,50) rotate(28)"><path d="M-11,-13 q11,-9 22,0 v20 q-11,6 -22,0 z" fill="var(--fuoco)"/></g>
+       <path d="M74,44 C84,46 92,50 100,56" fill="none" stroke="var(--fuoco)" stroke-width="2.5" stroke-dasharray="4 4"/>`;
   return `<svg class="quadrante" viewBox="0 0 120 76" role="img"
       aria-label="${dentro?'La barca è nel suo posto fra i due finger':'La barca è uscita dal suo posto'}">
     <rect x="16" y="10" width="88" height="7" rx="2" fill="var(--muted)"/>
@@ -212,143 +231,182 @@ function posto(dentro){
   </svg>`;
 }
 
-/* ---------- le quattro scene ---------- */
-const SCENE = {
-  sereno:{
-    quando:'Lavagna · B-14 · sabato, 08:05',
-    verdetto:{tono:'ok', titolo:'✓ Non serve che passi',
+/* ---------- la flotta di Eugenio ---------- */
+const FLOTTA = [
+  {n:'MAGIE',  posto:'A-03', pompa:3, min:2, solito:'3–5 partenze', bat:13.5, motore:26, gas:true},
+  {n:'ITAMA',  posto:'C-21', pompa:5, min:4, solito:'4–6 partenze', bat:13.3, motore:28, gas:true},
+  {n:'GIOBBE', posto:'B-14', pompa:5, min:4, solito:'5–7 partenze', bat:13.4, motore:27, gas:true},
+  {n:'PACCA',  posto:'B-02', pompa:2, min:2, solito:'2–4 partenze', bat:13.6, motore:27, gas:false}
+];
+const B = n => FLOTTA.find(b=>b.n===n);
+
+/* ---------- i quattro momenti (il barometro è del PORTO, uguale per tutte) ---------- */
+const MOMENTI = {
+  sereno:{ora:'sabato, 08:05', baro:[1015,'1015 mb'], baroSotto:'fermo da due giorni',
+    baroConf:'↔ stesso barometro per tutto il porto', baroStato:'✓ tempo stabile', baroTono:'ok'},
+  oggi:{ora:'martedì, 18:40', baro:[1008,'1008 mb'], baroSotto:'−5 in tre ore',
+    baroConf:'↔ cala su tutta la flotta: è il tempo, non la barca', baroStato:'▼ cala forte', baroTono:'att'},
+  fuoco:{ora:'notte, 03:14', baro:[1014,'1014 mb'], baroSotto:'fermo',
+    baroConf:'↔ stesso barometro per tutto il porto', baroStato:'✓ tempo stabile', baroTono:'ok'},
+  muove:{ora:'notte, 02:50', baro:[1016,'1016 mb'], baroSotto:'fermo · non c\'è vento',
+    baroConf:'↔ stesso barometro per tutto il porto', baroStato:'✓ tempo stabile', baroTono:'ok'}
+};
+
+/* ---------- GIOBBE: quello che succede davvero ---------- */
+const GIOBBE = {
+  sereno:{verdetto:{tono:'ok', titolo:'✓ Non serve che passi',
       testo:'GIOBBE è tranquilla: sentina asciutta, batteria sotto carica dalla banchina, niente fumo, e il barometro fermo da due giorni.',
-      lega:'Questo è il quadro che vedi quasi tutti i giorni. Finché resta così, ALALI non ti cerca.'},
-    s:{
-      acqua:{val:'Asciutta', sotto:'la pompa non parte da ieri sera', stato:'✓ asciutta', tono:'ok'},
-      pompa:{val:'5 <small>partenze · 4 minuti</small>', sotto:'il solito: 5–7 partenze', stato:'✓ come sempre', tono:'ok'},
-      batteria:{g:[13.4,11.5,13.6,'13,4 V'], sotto:'sotto carica dalla banchina', stato:'✓ carica', tono:'ok'},
-      corrente:{val:'Presente', sotto:'colonnina 220 V · attaccata da 9 giorni', stato:'✓ tutto in ordine', tono:'ok'},
-      cabina:{val:'Pulita', sotto:'sensore vivo · nessun fumo da 41 giorni', stato:'✓ nessun fumo', tono:'ok'},
-      motore:{val:'27 <small>°C</small>', sotto:'come ogni mattina a quest\'ora', stato:'✓ nessuna salita', tono:'ok'},
-      gas:{val:'Niente', sotto:'bombola chiusa · sensore in sentina', stato:'✓ aria pulita', tono:'ok'},
-      ormeggio:{p:true, sotto:'controllata alle 6:40', stato:'✓ ferma al suo posto', tono:'ok'},
-      barometro:{g:[1015,990,1030,'1015 mb'], sotto:'fermo da due giorni', stato:'✓ tempo stabile', tono:'ok'}
-    }
-  },
-  oggi:{
-    quando:'Lavagna · B-14 · martedì, 18:40',
-    verdetto:{tono:'att', titolo:'⚠ Passa oggi',
+      lega:'Questo è il quadro che vedi quasi tutti i giorni. Finché resta così, ALALI non ti cerca.'}},
+  oggi:{verdetto:{tono:'att', titolo:'⚠ Passa oggi',
       testo:'È saltata la corrente di banchina sei ore fa — <b>solo a GIOBBE</b>, le altre del pontile B caricano — e la batteria è scesa a 12,1 V: non era mai andata sotto 12,4. Intanto la pompa butta fuori il doppio del solito. E il barometro cala forte: stanotte mette vento.',
       lega:'Presi uno per uno, nessuno dei tre sarebbe grave. Insieme sì: la batteria cala e non ha più chi la ricarichi, e quando scende troppo la pompa non butta più fuori niente. Rimetti la corrente prima di stanotte e raddoppia le cime. E porta una pila: il sensore del fumo in cabina non risponde da due giorni.'},
     s:{
       acqua:{val:'Un dito', sotto:'la tiene bassa la pompa', stato:'⚠ bassa finché la pompa gira', tono:'att'},
       pompa:{val:'14 <small>partenze · 9 minuti</small>', sotto:'il solito: 6 partenze, 5 minuti', stato:'⚠ butta fuori il doppio', tono:'att'},
-      batteria:{g:[12.1,11.5,13.6,'12,1 V'], sotto:'non era mai scesa sotto 12,4', stato:'▼ cala, nessuno la carica', tono:'att'},
-      corrente:{val:'Assente', sotto:'da 6 ore · le altre del pontile B caricano', stato:'⚠ è solo GIOBBE', tono:'att'},
+      batteria:{g:[12.1,'12,1 V'], sotto:'non era mai scesa sotto 12,4',
+        conf:'↔ le altre tre sono tutte in carica', stato:'▼ cala, nessuno la carica', tono:'att'},
+      corrente:{val:'Assente', sotto:'da 6 ore · colonnina 220 V',
+        conf:'↔ PACCA, sullo stesso pontile B, ha corrente: è solo GIOBBE', stato:'⚠ guarda la presa', tono:'att'},
       cabina:{val:'—', sotto:'non risponde da 2 giorni · sarà la pila', stato:'non ti so dire', tono:'muto'},
-      motore:{val:'44 <small>°C</small>', sotto:'caldo come tutte le altre oggi · motore fermo', stato:'✓ caldo di sole, non di fuoco', tono:'ok'},
-      gas:{val:'Niente', sotto:'bombola chiusa · sensore in sentina', stato:'✓ aria pulita', tono:'ok'},
-      ormeggio:{p:true, sotto:'controllata alle 18:35', stato:'✓ ferma al suo posto', tono:'ok'},
-      barometro:{g:[1008,990,1030,'1008 mb'], sotto:'−5 in tre ore', stato:'▼ cala forte', tono:'att'}
-    }
-  },
-  fuoco:{
-    quando:'Lavagna · B-14 · notte, 03:14',
-    verdetto:{tono:'gr', titolo:'🔴 Fumo in cabina — vacci adesso',
+      motore:{val:'44 <small>°C</small>', sotto:'motore fermo da settimane',
+        conf:'↔ caldo come tutte le altre oggi: è il sole', stato:'✓ nessuna salita', tono:'ok'}
+    }},
+  fuoco:{verdetto:{tono:'gr', titolo:'🔴 Fumo in cabina — vacci adesso',
       testo:'Il fumo dura da due minuti e non rientra, e nello stesso locale la temperatura è salita di 6 gradi in dieci minuti: non è condensa. <b>Ho già chiamato i vigili del fuoco e l\'ufficio del porto.</b>',
       lega:'L\'armatore l\'ha saputo adesso, e sa che ci stai andando tu. Il gas in sentina è pulito: non è una bombola.'},
     s:{
-      cabina:{val:'Fumo', sotto:'da 2 minuti, non rientra · +6 °C in 10 minuti', stato:'🔴 vacci adesso', tono:'gr', rosso:true},
+      cabina:{val:'Fumo', sotto:'da 2 minuti, non rientra · +6 °C in 10 minuti',
+        conf:'↔ le altre tre sono tranquille: è GIOBBE', stato:'🔴 vacci adesso', tono:'gr', rosso:true},
       motore:{val:'29 <small>°C</small>', sotto:'freddo · il fuoco non è qui', stato:'✓ nessuna salita', tono:'ok'},
-      gas:{val:'Niente', sotto:'bombola chiusa · sensore in sentina', stato:'✓ aria pulita', tono:'ok'},
-      acqua:{val:'Asciutta', sotto:'la pompa non parte da stamattina', stato:'✓ asciutta', tono:'ok'},
-      pompa:{val:'4 <small>partenze · 3 minuti</small>', sotto:'il solito: 5–7 partenze', stato:'✓ come sempre', tono:'ok'},
-      batteria:{g:[12.7,11.5,13.6,'12,7 V'], sotto:'staccata dalla banchina alle 22', stato:'✓ in regola', tono:'ok'},
-      corrente:{val:'Presente', sotto:'colonnina 220 V', stato:'✓ tutto in ordine', tono:'ok'},
-      ormeggio:{p:true, sotto:'controllata alle 3:10', stato:'✓ ferma al suo posto', tono:'ok'},
-      barometro:{g:[1014,990,1030,'1014 mb'], sotto:'fermo', stato:'✓ tempo stabile', tono:'ok'}
-    }
-  },
-  muove:{
-    quando:'Lavagna · B-14 · notte, 02:50',
-    verdetto:{tono:'gr', titolo:'🔴 GIOBBE si sta muovendo',
+      batteria:{g:[12.7,'12,7 V'], sotto:'staccata dalla banchina alle 22', stato:'✓ in regola', tono:'ok'}
+    }},
+  muove:{verdetto:{tono:'gr', titolo:'🔴 GIOBBE si sta muovendo',
       testo:'È uscita dal suo posto da tre minuti e va verso la bocca del porto a due nodi, <b>col motore spento</b>. Non è il vento: tiene una rotta. <b>Ho già avvisato la Capitaneria e l\'armatore.</b>',
       lega:'Chiama l\'ufficio del porto e resta in banchina: se la stanno portando via, a bordo non ci si sale.'},
     s:{
-      ormeggio:{p:false, sotto:'fuori dal posto da 3 minuti · verso la bocca, 2 nodi', stato:'🔴 si sta muovendo', tono:'gr', rosso:true},
-      barometro:{g:[1016,990,1030,'1016 mb'], sotto:'fermo · non c\'è vento', stato:'✓ tempo stabile', tono:'ok'},
-      acqua:{val:'Asciutta', sotto:'la pompa non parte da ieri', stato:'✓ asciutta', tono:'ok'},
-      pompa:{val:'3 <small>partenze · 2 minuti</small>', sotto:'il solito: 5–7 partenze', stato:'✓ come sempre', tono:'ok'},
-      batteria:{g:[12.6,11.5,13.6,'12,6 V'], sotto:'staccata dalla banchina alle 2:47', stato:'⚠ staccata poco fa', tono:'att'},
-      corrente:{val:'Assente', sotto:'staccata alle 2:47, tre minuti prima', stato:'⚠ l\'hanno staccata', tono:'att'},
-      cabina:{val:'Pulita', sotto:'sensore vivo · nessun fumo', stato:'✓ nessun fumo', tono:'ok'},
-      motore:{val:'26 <small>°C</small>', sotto:'freddo: il motore non è mai partito', stato:'✓ nessuna salita', tono:'ok'},
-      gas:{val:'Niente', sotto:'bombola chiusa · sensore in sentina', stato:'✓ aria pulita', tono:'ok'}
-    }
-  }
+      ormeggio:{p:false, sotto:'fuori dal posto da 3 minuti · verso la bocca, 2 nodi',
+        conf:'↔ le altre tre sono ferme al loro posto', stato:'🔴 si sta muovendo', tono:'gr', rosso:true},
+      corrente:{val:'Assente', sotto:'staccata alle 2:47, tre minuti prima',
+        conf:'↔ le altre del porto hanno corrente', stato:'⚠ l\'hanno staccata', tono:'att'},
+      batteria:{g:[12.6,'12,6 V'], sotto:'staccata dalla banchina alle 2:47', stato:'⚠ staccata poco fa', tono:'att'},
+      motore:{val:'26 <small>°C</small>', sotto:'freddo: il motore non è mai partito', stato:'✓ nessuna salita', tono:'ok'}
+    }}
 };
 
-/* ---------- come si compone il quadro ---------- */
-const FAMIGLIE = [
+/* ---------- il quadro sereno di una barca qualunque ---------- */
+function quadroSereno(b, m){
+  return {
+    acqua:{val:'Asciutta', sotto:'la pompa non parte da ieri sera', stato:'✓ asciutta', tono:'ok'},
+    pompa:{val:b.pompa+' <small>partenze · '+b.min+' minuti</small>', sotto:'il solito: '+b.solito,
+      stato:'✓ come sempre', tono:'ok'},
+    batteria:{g:[b.bat, b.bat.toFixed(1).replace('.',',')+' V'], sotto:'sotto carica dalla banchina',
+      stato:'✓ carica', tono:'ok'},
+    corrente:{val:'Presente', sotto:'colonnina 220 V · attaccata', stato:'✓ tutto in ordine', tono:'ok'},
+    cabina:{val:'Pulita', sotto:'sensore vivo · nessun fumo', stato:'✓ nessun fumo', tono:'ok'},
+    motore:{val:b.motore+' <small>°C</small>', sotto:'motore fermo da settimane',
+      conf:'↔ come le altre a quest\'ora', stato:'✓ nessuna salita', tono:'ok'},
+    gas:b.gas?{val:'Niente', sotto:'bombola chiusa · sensore in sentina', stato:'✓ aria pulita', tono:'ok'}:null,
+    ormeggio:{p:true, sotto:'controllata poco fa', stato:'✓ ferma al suo posto', tono:'ok'},
+    barometro:{g:[m.baro[0], m.baro[1]], sotto:m.baroSotto, conf:m.baroConf,
+      stato:m.baroStato, tono:m.baroTono}
+  };
+}
+
+/* ---------- composizione ---------- */
+const FAMIGLIE=[
   {nome:"L'acqua",   chiavi:['acqua','pompa']},
   {nome:"L'energia", chiavi:['batteria','corrente']},
   {nome:'Il fuoco',  chiavi:['cabina','motore','gas']},
   {nome:'Il mare',   chiavi:['ormeggio','barometro']}
 ];
-const ETICHETTE = {
-  acqua:{ico:'🌊', nome:'Acqua in sentina'},
-  pompa:{ico:'💧', nome:'Pompa di sentina'},
-  batteria:{ico:'🔋', nome:'Batteria servizi'},
-  corrente:{ico:'⚡', nome:'Corrente di banchina'},
-  cabina:{ico:'💨', nome:'Fumo in cabina'},
-  motore:{ico:'🌡️', nome:'Vano motore'},
-  gas:{ico:'⛽', nome:'Gas in sentina'},
-  ormeggio:{ico:'📍', nome:'Ormeggio'},
-  barometro:{ico:'', nome:'Barometro'}
+const ETICHETTE={
+  acqua:{ico:'🌊', nome:'Acqua in sentina'}, pompa:{ico:'💧', nome:'Pompa di sentina'},
+  batteria:{ico:'🔋', nome:'Batteria servizi'}, corrente:{ico:'⚡', nome:'Corrente di banchina'},
+  cabina:{ico:'💨', nome:'Fumo in cabina'}, motore:{ico:'🌡️', nome:'Vano motore'},
+  gas:{ico:'⛽', nome:'Gas in sentina'}, ormeggio:{ico:'📍', nome:'Ormeggio'},
+  barometro:{ico:'', nome:'Barometro del porto'}
 };
 
-function card(chiave, d){
-  const e=ETICHETTE[chiave];
-  const cl=['strum'];
+function card(chiave,d){
+  const e=ETICHETTE[chiave], cl=['strum'];
   if(d.rosso)cl.push('rosso'); else if(d.tono==='att')cl.push('ambra');
   else if(d.tono==='muto')cl.push('muto');
   if(chiave==='gas'&&!d.rosso)cl.push('largo');
-  const corpo = d.g ? gauge(d.g[0],d.g[1],d.g[2],d.g[3],d.tono)
+  const corpo = d.g ? gauge(d.g[0], chiave==='barometro'?990:11.5, chiave==='barometro'?1030:13.6, d.g[1], d.tono)
               : d.p!==undefined ? posto(d.p)
               : `<div class="val num">${d.val}</div>`;
   return `<div class="${cl.join(' ')}">
     <div class="cima">${e.ico?`<span class="ico">${e.ico}</span>`:''}<span class="nome">${e.nome}</span></div>
     ${corpo}
     <div class="sotto">${d.sotto}</div>
+    ${d.conf?`<div class="conf">${d.conf}</div>`:''}
     <div class="stato ${d.tono}">${d.stato}</div>
   </div>`;
 }
 
-function scena(nome){
-  const S=SCENE[nome];
-  document.querySelectorAll('.scene button').forEach(b=>b.classList.remove('attivo'));
-  document.getElementById('sc-'+nome).classList.add('attivo');
-  document.getElementById('quando').textContent=S.quando;
+let barcaAttiva='GIOBBE', moment0='sereno';
 
+function statoDi(nome,mom){
+  if(nome!=='GIOBBE') return '✓';
+  return mom==='sereno'?'✓':mom==='oggi'?'⚠':'🔴';
+}
+
+function disegnaFlotta(){
+  document.getElementById('barche').innerHTML=FLOTTA.map(b=>
+    `<button class="${b.n===barcaAttiva?'attiva':''}" onclick="vaiBarca('${b.n}')">
+       <span class="nb">${b.n}</span><span class="sb">${statoDi(b.n,moment0)}</span></button>`).join('');
+}
+
+function disegna(){
+  const b=B(barcaAttiva), m=MOMENTI[moment0];
+  document.getElementById('nomeBarca').textContent=b.n;
+  document.getElementById('quando').textContent='Lavagna · '+b.posto+' · '+m.ora;
+
+  const base=quadroSereno(b,m);
+  let dati=base, verdetto;
+  if(b.n==='GIOBBE'){
+    const g=GIOBBE[moment0];
+    dati=Object.assign({},base,g.s||{});
+    verdetto=g.verdetto;
+  } else {
+    verdetto={tono:'ok', titolo:'✓ '+b.n+' è tranquilla',
+      testo:'Sentina asciutta, batteria sotto carica dalla banchina, niente fumo, ferma al suo posto.',
+      lega: moment0==='sereno'
+        ? 'Nessuna novità da quando ci sei passato. ALALI non ti cerca finché è così.'
+        : 'Quello che sta succedendo stanotte riguarda GIOBBE, non '+b.n+': qui è tutto a posto.'};
+  }
   const v=document.getElementById('verdetto');
-  v.className='verdetto '+S.verdetto.tono;
-  v.innerHTML=`<div class="titolo">${S.verdetto.titolo}</div>
-    <p>${S.verdetto.testo}</p><p class="lega">${S.verdetto.lega}</p>`;
+  v.className='verdetto '+verdetto.tono;
+  v.innerHTML=`<div class="titolo">${verdetto.titolo}</div><p>${verdetto.testo}</p>
+    <p class="lega">${verdetto.lega}</p>`;
 
-  /* la famiglia che ha una tessera rossa sale in cima */
-  const accesa=FAMIGLIE.find(f=>f.chiavi.some(k=>S.s[k]&&S.s[k].rosso));
+  const accesa=FAMIGLIE.find(f=>f.chiavi.some(k=>dati[k]&&dati[k].rosso));
   const ordine=accesa?[accesa,...FAMIGLIE.filter(f=>f!==accesa)]:FAMIGLIE;
+  document.getElementById('strumenti').innerHTML=ordine.map(f=>{
+    const cards=f.chiavi.filter(k=>dati[k]).map(k=>card(k,dati[k])).join('');
+    return `<section class="famiglia"><h2>${f.nome}</h2><div class="riga">${cards}</div></section>`;
+  }).join('');
 
-  document.getElementById('strumenti').innerHTML=ordine.map(f=>
-    `<section class="famiglia"><h2>${f.nome}</h2><div class="riga">${
-      f.chiavi.map(k=>card(k,S.s[k])).join('')}</div></section>`).join('');
+  disegnaFlotta();
   window.scrollTo({top:0,behavior:'instant'});
 }
 
-let tT=null;
-function toast(m){
-  const t=document.getElementById('toast');
-  t.textContent=m;t.classList.add('su');
-  clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('su'),3000);
+function vaiBarca(n){ barcaAttiva=n; disegna(); }
+function momento(m){
+  moment0=m;
+  document.querySelectorAll('.scene button').forEach(b=>b.classList.remove('attivo'));
+  document.getElementById('sc-'+m).classList.add('attivo');
+  disegna();
 }
 
-scena('sereno');
+let tT=null;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('su');
+  clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('su'),3200);
+}
+
+disegna();
 </script>
 </body>
 </html>
