@@ -109,6 +109,39 @@
   .home-stato.warn{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn);}
   .home-stato b{color:inherit;}
   .home-nota{margin-top:18px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5;}
+  .home-baro{display:flex;align-items:center;gap:12px;margin-top:12px;background:var(--surface);
+    border:1px solid var(--border);border-radius:12px;padding:12px 14px;}
+  .home-baro svg{width:96px;height:auto;flex:none;}
+  .home-baro .testo{font-size:15.5px;line-height:1.4;}
+  .home-baro .testo b{font-size:17px;}
+  .home-baro .porto{display:block;font-size:14px;color:var(--muted);margin-top:3px;}
+
+  /* ---------- strumenti (il quadro) ---------- */
+  .famiglia{margin-bottom:16px;}
+  .famiglia > h4{font-size:14px;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--ink-2);margin-bottom:8px;padding-left:2px;font-weight:700;}
+  .riga-strum{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+  .strum{background:var(--surface);border-radius:13px;padding:12px 11px;
+    display:flex;flex-direction:column;min-height:120px;border:2px solid var(--border);}
+  .strum.ambra{border-color:var(--warn);}
+  .strum.rosso{grid-column:1/-1;background:var(--crit-bg);border-color:var(--crit);border-width:3px;}
+  .strum.muto{border-style:dashed;}
+  .strum.muto .val,.strum.muto .nome{color:var(--muted);}
+  .strum.largo{grid-column:1/-1;}
+  .strum .cima{display:flex;align-items:center;gap:7px;}
+  .strum .ico{font-size:20px;line-height:1;}
+  .strum .nome{font-size:14.5px;font-weight:700;color:var(--ink-2);line-height:1.25;}
+  .strum .val{font-size:26px;font-weight:800;margin-top:6px;}
+  .strum .val small{font-size:15.5px;font-weight:700;}
+  .strum .sotto{font-size:14px;color:var(--ink-2);margin-top:2px;line-height:1.35;}
+  .strum .conf{font-size:14px;color:var(--navy);margin-top:5px;line-height:1.35;
+    background:rgba(42,120,214,.09);border-radius:8px;padding:4px 7px;}
+  .strum .stato{margin-top:auto;padding-top:8px;font-size:14px;font-weight:750;}
+  .strum .stato.ok{color:var(--good-text);}
+  .strum .stato.att{color:var(--warn-text);}
+  .strum .stato.gr{color:var(--crit-text);}
+  .strum .stato.muto{color:var(--muted);}
+  .quadrante{display:block;margin:2px auto 0;width:100%;max-width:130px;height:auto;}
 
   /* ---------- scheda ---------- */
   .scheda-testa{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;}
@@ -313,9 +346,11 @@
     <div class="home-stato warn" onclick="vai('scheda')">⚠&nbsp;
       <span><b>GIOBBE ha bisogno di te</b> — la pompa lavora il doppio</span></div>
 
+    <div class="home-baro" id="home-baro"></div>
+
     <button class="btn" onclick="vai('flotta')">⚓ Apri la flotta</button>
 
-    <p class="home-nota">ALALI veglia su pompe, fuoco, batterie e scadenze —
+    <p class="home-nota">ALALI veglia su acqua, fuoco, energia e ormeggi —
     e ti disturba solo quando serve.</p>
   </section>
 
@@ -394,7 +429,7 @@
     </div>
 
     <div class="stabs">
-      <button class="stab attivo" id="stab-oggi" onclick="schedaTab('oggi')">Oggi</button>
+      <button class="stab attivo" id="stab-oggi" onclick="schedaTab('oggi')">Quadro</button>
       <button class="stab" id="stab-pompa" onclick="schedaTab('pompa')">Pompa</button>
       <button class="stab" id="stab-libretto" onclick="schedaTab('libretto')">Libretto</button>
       <button class="stab" id="stab-doc" onclick="schedaTab('doc')">Documenti</button>
@@ -412,28 +447,15 @@
       una settimana e non rientra.</p>
     </div>
 
-    <div class="tiles">
-      <div class="tile">
-        <div class="lbl">Durata media ciclo</div>
-        <div class="val">38 s</div>
-        <div class="delta male">▲ era 21 s</div>
-      </div>
-      <div class="tile">
-        <div class="lbl">Corrente assorbita</div>
-        <div class="val">3,1 A</div>
-        <div class="delta male">▲ era 2,4 A</div>
-      </div>
-      <div class="tile">
-        <div class="lbl">Batteria servizi</div>
-        <div class="val">12,6 V</div>
-        <div class="delta bene">✓ in regola</div>
-      </div>
-      <div class="tile">
-        <div class="lbl">Vano motore</div>
-        <div class="val">31 °C</div>
-        <div class="delta bene">✓ nella norma</div>
-      </div>
-    </div>
+    <div id="quadro-strumenti"></div>
+
+    <p class="home-nota" style="text-align:left;margin-top:0;">Gli strumenti stanno sempre
+    nello stesso posto: <b>l'acqua, l'energia, il fuoco, il mare</b>. Il riquadro azzurro
+    con la freccia ↔ è ALALI che confronta GIOBBE con le altre tue barche: è così che
+    distingue il guasto della barca dal tempo che fa.</p>
+
+    <a class="btn secondario" href="quadro.html" style="text-decoration:none;text-align:center;">
+      🌊 Come parla nei giorni brutti</a>
     </div>
 
     <div class="stpannello" id="st-pompa">
@@ -449,6 +471,21 @@
         <table id="tabella-cicli"><thead><tr><th>Giorno</th><th>Cicli</th></tr></thead><tbody></tbody></table>
       </details>
     </div>
+
+    <div class="tiles">
+      <div class="tile">
+        <div class="lbl">Durata media ciclo</div>
+        <div class="val">38 s</div>
+        <div class="delta male">▲ era 21 s</div>
+      </div>
+      <div class="tile">
+        <div class="lbl">Corrente assorbita</div>
+        <div class="val">3,1 A</div>
+        <div class="delta male">▲ era 2,4 A</div>
+      </div>
+    </div>
+    <p class="home-nota" style="text-align:left;">Più partenze <i>e</i> più lunghe: butta
+    fuori quasi il doppio dell'acqua di prima. E tira più corrente, che è la pompa che fatica.</p>
     </div>
 
     <div class="stpannello" id="st-libretto">
@@ -700,7 +737,7 @@
   ALALI aiuta la tua sorveglianza — non la sostituisce.<br>
   Demo: barche, numeri, date ed eventi sono simulati; le cadenze di legge
   (zattera, razzi, estintori, certificato) e la statistica sugli affondamenti sono reali.<br>
-  <span id="ver">demo v0.11 · 16-lug-2026</span>
+  <span id="ver">demo v0.12 · 21-lug-2026</span>
 </footer>
 
 <nav>
@@ -736,6 +773,79 @@ function schedaTab(nome){
   document.getElementById('st-'+nome).classList.add('attivo');
   document.getElementById('stab-'+nome).classList.add('attivo');
 }
+
+/* ---------- il quadro: quadranti e strumenti ---------- */
+function gauge(v,min,max,testo,tono){
+  const f=Math.max(0,Math.min(1,(v-min)/(max-min))), t=(180-f*180)*Math.PI/180;
+  const ax=(60+40*Math.cos(t)).toFixed(1), ay=(60-40*Math.sin(t)).toFixed(1);
+  const lx=(60+32*Math.cos(t)).toFixed(1), ly=(60-32*Math.sin(t)).toFixed(1);
+  const col=tono==='ok'?'var(--good)':tono==='gr'?'var(--crit)':'var(--warn)';
+  return `<svg class="quadrante" viewBox="0 0 120 76" role="img" aria-label="${testo}">
+    <path d="M20,60 A40,40 0 0 1 100,60" fill="none" stroke="rgba(11,11,11,.12)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M20,60 A40,40 0 0 1 ${ax},${ay}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round"/>
+    <line x1="60" y1="60" x2="${lx}" y2="${ly}" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="60" cy="60" r="4.5" fill="var(--ink)"/>
+    <text x="60" y="74" text-anchor="middle" font-size="19" font-weight="800"
+      fill="var(--ink)" style="font-variant-numeric:tabular-nums">${testo}</text></svg>`;
+}
+function posto(){
+  return `<svg class="quadrante" viewBox="0 0 120 76" role="img"
+      aria-label="La barca è nel suo posto fra i due finger">
+    <rect x="16" y="10" width="88" height="7" rx="2" fill="var(--muted)"/>
+    <rect x="34" y="17" width="6" height="44" rx="2" fill="var(--muted)" opacity=".75"/>
+    <rect x="80" y="17" width="6" height="44" rx="2" fill="var(--muted)" opacity=".75"/>
+    <rect x="42" y="19" width="36" height="42" rx="3" fill="none" stroke="var(--good)"
+      stroke-width="2" stroke-dasharray="5 4"/>
+    <g transform="translate(60,38)"><path d="M-11,-13 q11,-9 22,0 v20 q-11,6 -22,0 z" fill="var(--navy)"/></g>
+    <text x="60" y="74" text-anchor="middle" font-size="14.5" font-weight="700"
+      fill="var(--ink)">nel suo posto</text></svg>`;
+}
+
+/* GIOBBE — giovedì 16 luglio, 07:12 */
+const QUADRO=[
+  {fam:"L'acqua", c:[
+    {ico:'🌊', nome:'Acqua in sentina', val:'Un dito', sotto:'la tiene bassa la pompa',
+     stato:'⚠ bassa finché la pompa gira', tono:'att'},
+    {ico:'💧', nome:'Pompa di sentina', val:'14 <small>partenze · 9 minuti</small>',
+     sotto:'il solito: 6 partenze, 5 minuti', conf:'↔ le altre tre sono nella norma',
+     stato:'⚠ butta fuori il doppio', tono:'att'}]},
+  {fam:"L'energia", c:[
+    {ico:'🔋', nome:'Batteria servizi', g:[12.6,11.5,13.6,'12,6 V'],
+     sotto:'sotto carica dalla banchina', stato:'✓ in regola', tono:'ok'},
+    {ico:'⚡', nome:'Corrente di banchina', val:'Presente', sotto:'colonnina 220 V · attaccata da 9 giorni',
+     stato:'✓ tutto in ordine', tono:'ok'}]},
+  {fam:'Il fuoco', c:[
+    {ico:'💨', nome:'Fumo in cabina', val:'Pulita', sotto:'sensore vivo · nessun fumo da 41 giorni',
+     stato:'✓ nessun fumo', tono:'ok'},
+    {ico:'🌡️', nome:'Vano motore', val:'31 <small>°C</small>', sotto:'motore fermo da settimane',
+     conf:'↔ come le altre a quest\'ora', stato:'✓ nessuna salita', tono:'ok'},
+    {ico:'⛽', nome:'Gas in sentina', val:'Niente', sotto:'bombola chiusa · sensore in sentina',
+     stato:'✓ aria pulita', tono:'ok', largo:true}]},
+  {fam:'Il mare', c:[
+    {ico:'📍', nome:'Ormeggio', p:true, sotto:'controllata alle 6:40',
+     stato:'✓ ferma al suo posto', tono:'ok'},
+    {ico:'', nome:'Barometro del porto', g:[1015,990,1030,'1015 mb'], sotto:'fermo da due giorni',
+     conf:'↔ è del porto: vale per tutte', stato:'✓ tempo stabile', tono:'ok'}]}
+];
+
+function disegnaQuadro(){
+  document.getElementById('quadro-strumenti').innerHTML=QUADRO.map(f=>
+    `<div class="famiglia"><h4>${f.fam}</h4><div class="riga-strum">${f.c.map(d=>{
+      const cl=['strum']; if(d.tono==='att')cl.push('ambra'); if(d.largo)cl.push('largo');
+      const corpo=d.g?gauge(d.g[0],d.g[1],d.g[2],d.g[3],d.tono):d.p?posto():`<div class="val num">${d.val}</div>`;
+      return `<div class="${cl.join(' ')}">
+        <div class="cima">${d.ico?`<span class="ico">${d.ico}</span>`:''}<span class="nome">${d.nome}</span></div>
+        ${corpo}<div class="sotto">${d.sotto}</div>
+        ${d.conf?`<div class="conf">${d.conf}</div>`:''}
+        <div class="stato ${d.tono}">${d.stato}</div></div>`;
+    }).join('')}</div></div>`).join('');
+
+  document.getElementById('home-baro').innerHTML=
+    gauge(1015,990,1030,'1015 mb','ok')+
+    `<div class="testo"><b>Il barometro del porto è fermo.</b>
+     <span class="porto">Tempo stabile da due giorni — vale per tutte e quattro le barche.</span></div>`;
+}
+disegnaQuadro();
 
 /* ---------- toast ---------- */
 let toastT=null;
