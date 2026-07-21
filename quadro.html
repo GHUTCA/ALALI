@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<!-- ALALI · quadro di comando (mockup) · v2.0 · 21-lug-2026 -->
+<!-- DEVICE-CLASS: 1 · mobile-only · barca, numeri e stati simulati -->
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALALI — Quadro di GIOBBE</title>
+<style>
+  :root{
+    color-scheme: light;
+    --mare:#0d366b; --rotta:#104281; --notte:#0a2447; --notte-testo:#b9c9e0;
+    --onda:#2a78d6; --lucina:#7fd4ff;
+    --cera:#fab219; --cera-bg:#fdf3dc; --cera-testo:#7a5200;
+    --rada:#0ca30c; --rada-bg:#e8f6e8; --rada-testo:#006300;
+    --fuoco:#d03b3b; --fuoco-bg:#fbe9e9; --fuoco-testo:#8f2323;
+    --carta:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#6b6a63;
+    --filo:#e1e0d9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--notte);color:var(--ink);font-size:17px;line-height:1.5;}
+  .shell{max-width:560px;margin:0 auto;min-height:100vh;
+    background:linear-gradient(178deg,var(--notte) 0%,var(--mare) 62%,var(--rotta) 100%);
+    padding-bottom:36px;}
+
+  /* ---------- plancia ---------- */
+  header{padding:16px 18px 4px;color:#fff;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .segno-h{width:32px;height:auto;flex:none;}
+  .wordmark{font-size:26px;font-weight:800;letter-spacing:.22em;margin-right:-.22em;}
+  .quadro-di{margin-top:14px;display:flex;align-items:baseline;
+    justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .barca{font-size:30px;font-weight:800;letter-spacing:.06em;}
+  .quando{font-size:14.5px;color:var(--notte-testo);}
+  .chi-guarda{margin-top:3px;font-size:14px;color:var(--notte-testo);}
+
+  /* ---------- premessa ---------- */
+  .premessa{margin:14px 16px 0;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:13px 14px;
+    color:#fff;font-size:15.5px;line-height:1.55;}
+  .premessa b{color:var(--lucina);}
+
+  /* ---------- selettore scene (solo nel mockup) ---------- */
+  .scene{margin:12px 16px 0;}
+  .scene .eti{font-size:14px;color:var(--notte-testo);margin-bottom:7px;}
+  .scene .bottoni{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+  .scene button{min-height:52px;padding:8px 2px;border-radius:10px;cursor:pointer;
+    font-family:inherit;font-size:14.5px;font-weight:700;
+    background:rgba(255,255,255,.10);color:#fff;border:1.5px solid rgba(255,255,255,.28);}
+  .scene button.attivo{background:var(--carta);color:var(--mare);border-color:var(--carta);}
+
+  /* ---------- verdetto ---------- */
+  .verdetto{margin:14px 16px 0;border-radius:14px;padding:16px;}
+  .verdetto.ok{background:var(--rada-bg);border-left:6px solid var(--rada);}
+  .verdetto.att{background:var(--cera-bg);border-left:6px solid var(--cera);}
+  .verdetto.gr{background:var(--fuoco-bg);border-left:6px solid var(--fuoco);}
+  .verdetto .titolo{font-size:24px;font-weight:800;line-height:1.2;}
+  .verdetto.ok .titolo{color:var(--rada-testo);}
+  .verdetto.att .titolo{color:var(--cera-testo);}
+  .verdetto.gr .titolo{color:var(--fuoco-testo);}
+  .verdetto p{font-size:16.5px;margin-top:9px;line-height:1.55;}
+  .verdetto .lega{margin-top:11px;padding-top:11px;font-size:15px;
+    color:var(--ink-2);font-style:italic;border-top:1px solid rgba(11,11,11,.14);}
+
+  /* ---------- strumenti ---------- */
+  main{padding:6px 16px 0;display:flex;flex-direction:column;}
+  .famiglia{margin-top:20px;}
+  .famiglia > h2{font-size:14px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--notte-testo);margin-bottom:8px;padding-left:2px;}
+  .riga{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .strum{background:var(--carta);border-radius:14px;padding:13px 12px 12px;
+    display:flex;flex-direction:column;min-height:126px;
+    border:2px solid transparent;box-shadow:0 2px 6px rgba(13,54,107,.30);}
+  .strum.ambra{border-color:var(--cera);}
+  .strum.rosso{grid-column:1/-1;background:var(--fuoco-bg);
+    border-color:var(--fuoco);border-width:3px;}
+  .strum.rosso .val{color:var(--fuoco-testo);}
+  .strum.muto{border-style:dashed;border-color:var(--filo);}
+  .strum.muto .val,.strum.muto .nome{color:var(--muted);}
+  .strum.largo{grid-column:1/-1;}
+  .strum .cima{display:flex;align-items:center;gap:7px;}
+  .strum .ico{font-size:21px;line-height:1;}
+  .strum .nome{font-size:14.5px;font-weight:700;color:var(--ink-2);line-height:1.25;}
+  .strum .val{font-size:27px;font-weight:800;margin-top:7px;letter-spacing:-.01em;}
+  .strum .val small{font-size:16px;font-weight:700;}
+  .strum .sotto{font-size:14px;color:var(--ink-2);margin-top:2px;line-height:1.35;}
+  .strum .stato{margin-top:auto;padding-top:9px;font-size:14px;font-weight:750;}
+  .stato.ok{color:var(--rada-testo);}
+  .stato.att{color:var(--cera-testo);}
+  .stato.gr{color:var(--fuoco-testo);}
+  .stato.muto{color:var(--muted);}
+  .quadrante{display:block;margin:2px auto 0;width:100%;max-width:136px;height:auto;}
+  .num{font-variant-numeric:tabular-nums;}
+
+  /* ---------- chiusura ---------- */
+  .chiudi{margin:22px 16px 0;background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px;
+    color:#fff;font-size:15.5px;line-height:1.6;}
+  .chiudi b{color:var(--lucina);}
+  .chiudi .voce-nota{margin-top:10px;color:var(--notte-testo);font-size:14.5px;}
+  .btn{display:block;width:100%;margin-top:14px;min-height:56px;padding:16px;
+    border:none;border-radius:12px;background:var(--carta);color:var(--mare);
+    font-family:inherit;font-size:17px;font-weight:750;cursor:pointer;}
+
+  footer{padding:20px 16px 0;text-align:center;color:var(--notte-testo);
+    font-size:14px;line-height:1.6;}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;
+    font-size:15px;opacity:0;transition:all .3s;z-index:60;max-width:88%;text-align:center;}
+  .toast.su{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header>
+  <div class="brand">
+    <svg class="segno-h" viewBox="4 25 96 84" aria-hidden="true">
+      <path d="M14,78 C24,106 66,108 84,90" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M56,62.7 A20,20 0 0 1 64.3,71.9" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M51.9,46.5 A34,34 0 0 1 79.3,72.9" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M62.4,34.9 A48,48 0 0 1 87.6,56" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="46" cy="80" r="8" fill="#7fd4ff"/>
+    </svg>
+    <span class="wordmark">ALALI</span>
+  </div>
+  <div class="quadro-di">
+    <span class="barca">GIOBBE</span>
+    <span class="quando" id="quando">Lavagna · B-14</span>
+  </div>
+  <div class="chi-guarda">Quadro di banchina · Eugenio</div>
+</header>
+
+<div class="premessa">
+  <b>Questo quadro lo apri quando vuoi tu.</b> Se qualcosa conta davvero, ALALI ti
+  cerca prima: non serve che venga a guardare.
+</div>
+
+<div class="scene">
+  <div class="eti">Mockup — tocca per vedere i quattro volti del quadro:</div>
+  <div class="bottoni">
+    <button id="sc-sereno" class="attivo" onclick="scena('sereno')">Sereno</button>
+    <button id="sc-oggi" onclick="scena('oggi')">Oggi</button>
+    <button id="sc-fuoco" onclick="scena('fuoco')">Fuoco</button>
+    <button id="sc-muove" onclick="scena('muove')">Si muove</button>
+  </div>
+</div>
+
+<div class="verdetto ok" id="verdetto"></div>
+
+<main id="strumenti"></main>
+
+<div class="chiudi">
+  Gli strumenti stanno sempre nello stesso posto, in quest'ordine: <b>l'acqua,
+  l'energia, il fuoco, il mare</b>. L'occhio impara dove guardare — e quando una
+  cosa brucia, quella sale in cima da sola.
+  <div class="voce-nota">Un sensore che tace non diventa mai verde: diventa grigio
+  e dice «non ti so dire». Il sereno si promette solo su dati vivi.</div>
+  <div class="voce-nota">L'armatore di GIOBBE, adesso, vede solo il sereno. La cera
+  è tua: lui la conoscerà a cose fatte, col nome di chi ci è andato.</div>
+  <button class="btn" onclick="toast('Nel sistema vero: apre il libretto di bordo di GIOBBE.')">📖 Apri il libretto di GIOBBE</button>
+</div>
+
+<footer>
+  ALALI · quadro di comando (mockup) · barca, numeri e stati simulati<br>
+  <span id="ver">quadro v2.0 · 21-lug-2026</span>
+</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- quadranti ---------- */
+function gauge(v, min, max, testo, tono){
+  const f=Math.max(0,Math.min(1,(v-min)/(max-min))), t=(180-f*180)*Math.PI/180;
+  const ax=(60+40*Math.cos(t)).toFixed(1), ay=(60-40*Math.sin(t)).toFixed(1);
+  const lx=(60+32*Math.cos(t)).toFixed(1), ly=(60-32*Math.sin(t)).toFixed(1);
+  const col=tono==='ok'?'var(--rada)':tono==='gr'?'var(--fuoco)':'var(--cera)';
+  return `<svg class="quadrante" viewBox="0 0 120 76" role="img" aria-label="${testo}">
+    <path d="M20,60 A40,40 0 0 1 100,60" fill="none" stroke="rgba(11,11,11,.12)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M20,60 A40,40 0 0 1 ${ax},${ay}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round"/>
+    <line x1="60" y1="60" x2="${lx}" y2="${ly}" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="60" cy="60" r="4.5" fill="var(--ink)"/>
+    <text x="60" y="74" text-anchor="middle" font-size="19" font-weight="800"
+      fill="var(--ink)" style="font-variant-numeric:tabular-nums">${testo}</text>
+  </svg>`;
+}
+
+/* posto barca visto dall'alto: pontile + due finger, la barca dentro o fuori */
+function posto(dentro){
+  const barca = dentro
+    ? `<g transform="translate(60,38)">
+         <path d="M-11,-13 q11,-9 22,0 v20 q-11,6 -22,0 z" fill="var(--mare)"/>
+       </g>`
+    : `<g transform="translate(96,50) rotate(28)">
+         <path d="M-11,-13 q11,-9 22,0 v20 q-11,6 -22,0 z" fill="var(--fuoco)"/>
+       </g>
+       <path d="M74,44 C84,46 92,50 100,56" fill="none" stroke="var(--fuoco)"
+         stroke-width="2.5" stroke-dasharray="4 4"/>`;
+  return `<svg class="quadrante" viewBox="0 0 120 76" role="img"
+      aria-label="${dentro?'La barca è nel suo posto fra i due finger':'La barca è uscita dal suo posto'}">
+    <rect x="16" y="10" width="88" height="7" rx="2" fill="var(--muted)"/>
+    <rect x="34" y="17" width="6" height="44" rx="2" fill="var(--muted)" opacity=".75"/>
+    <rect x="80" y="17" width="6" height="44" rx="2" fill="var(--muted)" opacity=".75"/>
+    <rect x="42" y="19" width="36" height="42" rx="3" fill="none"
+      stroke="${dentro?'var(--rada)':'var(--fuoco)'}" stroke-width="2" stroke-dasharray="5 4"/>
+    ${barca}
+    <text x="60" y="74" text-anchor="middle" font-size="14.5" font-weight="700"
+      fill="var(--ink)">${dentro?'nel suo posto':'fuori dal posto'}</text>
+  </svg>`;
+}
+
+/* ---------- le quattro scene ---------- */
+const SCENE = {
+  sereno:{
+    quando:'Lavagna · B-14 · sabato, 08:05',
+    verdetto:{tono:'ok', titolo:'✓ Non serve che passi',
+      testo:'GIOBBE è tranquilla: sentina asciutta, batteria sotto carica dalla banchina, niente fumo, e il barometro fermo da due giorni.',
+      lega:'Questo è il quadro che vedi quasi tutti i giorni. Finché resta così, ALALI non ti cerca.'},
+    s:{
+      acqua:{val:'Asciutta', sotto:'la pompa non parte da ieri sera', stato:'✓ asciutta', tono:'ok'},
+      pompa:{val:'5 <small>partenze · 4 minuti</small>', sotto:'il solito: 5–7 partenze', stato:'✓ come sempre', tono:'ok'},
+      batteria:{g:[13.4,11.5,13.6,'13,4 V'], sotto:'sotto carica dalla banchina', stato:'✓ carica', tono:'ok'},
+      corrente:{val:'Presente', sotto:'colonnina 220 V · attaccata da 9 giorni', stato:'✓ tutto in ordine', tono:'ok'},
+      cabina:{val:'Pulita', sotto:'sensore vivo · nessun fumo da 41 giorni', stato:'✓ nessun fumo', tono:'ok'},
+      motore:{val:'27 <small>°C</small>', sotto:'come ogni mattina a quest\'ora', stato:'✓ nessuna salita', tono:'ok'},
+      gas:{val:'Niente', sotto:'bombola chiusa · sensore in sentina', stato:'✓ aria pulita', tono:'ok'},
+      ormeggio:{p:true, sotto:'controllata alle 6:40', stato:'✓ ferma al suo posto', tono:'ok'},
+      barometro:{g:[1015,990,1030,'1015 mb'], sotto:'fermo da due giorni', stato:'✓ tempo stabile', tono:'ok'}
+    }
+  },
+  oggi:{
+    quando:'Lavagna · B-14 · martedì, 18:40',
+    verdetto:{tono:'att', titolo:'⚠ Passa oggi',
+      testo:'È saltata la corrente di banchina sei ore fa — <b>solo a GIOBBE</b>, le altre del pontile B caricano — e la batteria è scesa a 12,1 V: non era mai andata sotto 12,4. Intanto la pompa butta fuori il doppio del solito. E il barometro cala forte: stanotte mette vento.',
+      lega:'Presi uno per uno, nessuno dei tre sarebbe grave. Insieme sì: la batteria cala e non ha più chi la ricarichi, e quando scende troppo la pompa non butta più fuori niente. Rimetti la corrente prima di stanotte e raddoppia le cime. E porta una pila: il sensore del fumo in cabina non risponde da due giorni.'},
+    s:{
+      acqua:{val:'Un dito', sotto:'la tiene bassa la pompa', stato:'⚠ bassa finché la pompa gira', tono:'att'},
+      pompa:{val:'14 <small>partenze · 9 minuti</small>', sotto:'il solito: 6 partenze, 5 minuti', stato:'⚠ butta fuori il doppio', tono:'att'},
+      batteria:{g:[12.1,11.5,13.6,'12,1 V'], sotto:'non era mai scesa sotto 12,4', stato:'▼ cala, nessuno la carica', tono:'att'},
+      corrente:{val:'Assente', sotto:'da 6 ore · le altre del pontile B caricano', stato:'⚠ è solo GIOBBE', tono:'att'},
+      cabina:{val:'—', sotto:'non risponde da 2 giorni · sarà la pila', stato:'non ti so dire', tono:'muto'},
+      motore:{val:'44 <small>°C</small>', sotto:'caldo come tutte le altre oggi · motore fermo', stato:'✓ caldo di sole, non di fuoco', tono:'ok'},
+      gas:{val:'Niente', sotto:'bombola chiusa · sensore in sentina', stato:'✓ aria pulita', tono:'ok'},
+      ormeggio:{p:true, sotto:'controllata alle 18:35', stato:'✓ ferma al suo posto', tono:'ok'},
+      barometro:{g:[1008,990,1030,'1008 mb'], sotto:'−5 in tre ore', stato:'▼ cala forte', tono:'att'}
+    }
+  },
+  fuoco:{
+    quando:'Lavagna · B-14 · notte, 03:14',
+    verdetto:{tono:'gr', titolo:'🔴 Fumo in cabina — vacci adesso',
+      testo:'Il fumo dura da due minuti e non rientra, e nello stesso locale la temperatura è salita di 6 gradi in dieci minuti: non è condensa. <b>Ho già chiamato i vigili del fuoco e l\'ufficio del porto.</b>',
+      lega:'L\'armatore l\'ha saputo adesso, e sa che ci stai andando tu. Il gas in sentina è pulito: non è una bombola.'},
+    s:{
+      cabina:{val:'Fumo', sotto:'da 2 minuti, non rientra · +6 °C in 10 minuti', stato:'🔴 vacci adesso', tono:'gr', rosso:true},
+      motore:{val:'29 <small>°C</small>', sotto:'freddo · il fuoco non è qui', stato:'✓ nessuna salita', tono:'ok'},
+      gas:{val:'Niente', sotto:'bombola chiusa · sensore in sentina', stato:'✓ aria pulita', tono:'ok'},
+      acqua:{val:'Asciutta', sotto:'la pompa non parte da stamattina', stato:'✓ asciutta', tono:'ok'},
+      pompa:{val:'4 <small>partenze · 3 minuti</small>', sotto:'il solito: 5–7 partenze', stato:'✓ come sempre', tono:'ok'},
+      batteria:{g:[12.7,11.5,13.6,'12,7 V'], sotto:'staccata dalla banchina alle 22', stato:'✓ in regola', tono:'ok'},
+      corrente:{val:'Presente', sotto:'colonnina 220 V', stato:'✓ tutto in ordine', tono:'ok'},
+      ormeggio:{p:true, sotto:'controllata alle 3:10', stato:'✓ ferma al suo posto', tono:'ok'},
+      barometro:{g:[1014,990,1030,'1014 mb'], sotto:'fermo', stato:'✓ tempo stabile', tono:'ok'}
+    }
+  },
+  muove:{
+    quando:'Lavagna · B-14 · notte, 02:50',
+    verdetto:{tono:'gr', titolo:'🔴 GIOBBE si sta muovendo',
+      testo:'È uscita dal suo posto da tre minuti e va verso la bocca del porto a due nodi, <b>col motore spento</b>. Non è il vento: tiene una rotta. <b>Ho già avvisato la Capitaneria e l\'armatore.</b>',
+      lega:'Chiama l\'ufficio del porto e resta in banchina: se la stanno portando via, a bordo non ci si sale.'},
+    s:{
+      ormeggio:{p:false, sotto:'fuori dal posto da 3 minuti · verso la bocca, 2 nodi', stato:'🔴 si sta muovendo', tono:'gr', rosso:true},
+      barometro:{g:[1016,990,1030,'1016 mb'], sotto:'fermo · non c\'è vento', stato:'✓ tempo stabile', tono:'ok'},
+      acqua:{val:'Asciutta', sotto:'la pompa non parte da ieri', stato:'✓ asciutta', tono:'ok'},
+      pompa:{val:'3 <small>partenze · 2 minuti</small>', sotto:'il solito: 5–7 partenze', stato:'✓ come sempre', tono:'ok'},
+      batteria:{g:[12.6,11.5,13.6,'12,6 V'], sotto:'staccata dalla banchina alle 2:47', stato:'⚠ staccata poco fa', tono:'att'},
+      corrente:{val:'Assente', sotto:'staccata alle 2:47, tre minuti prima', stato:'⚠ l\'hanno staccata', tono:'att'},
+      cabina:{val:'Pulita', sotto:'sensore vivo · nessun fumo', stato:'✓ nessun fumo', tono:'ok'},
+      motore:{val:'26 <small>°C</small>', sotto:'freddo: il motore non è mai partito', stato:'✓ nessuna salita', tono:'ok'},
+      gas:{val:'Niente', sotto:'bombola chiusa · sensore in sentina', stato:'✓ aria pulita', tono:'ok'}
+    }
+  }
+};
+
+/* ---------- come si compone il quadro ---------- */
+const FAMIGLIE = [
+  {nome:"L'acqua",   chiavi:['acqua','pompa']},
+  {nome:"L'energia", chiavi:['batteria','corrente']},
+  {nome:'Il fuoco',  chiavi:['cabina','motore','gas']},
+  {nome:'Il mare',   chiavi:['ormeggio','barometro']}
+];
+const ETICHETTE = {
+  acqua:{ico:'🌊', nome:'Acqua in sentina'},
+  pompa:{ico:'💧', nome:'Pompa di sentina'},
+  batteria:{ico:'🔋', nome:'Batteria servizi'},
+  corrente:{ico:'⚡', nome:'Corrente di banchina'},
+  cabina:{ico:'💨', nome:'Fumo in cabina'},
+  motore:{ico:'🌡️', nome:'Vano motore'},
+  gas:{ico:'⛽', nome:'Gas in sentina'},
+  ormeggio:{ico:'📍', nome:'Ormeggio'},
+  barometro:{ico:'', nome:'Barometro'}
+};
+
+function card(chiave, d){
+  const e=ETICHETTE[chiave];
+  const cl=['strum'];
+  if(d.rosso)cl.push('rosso'); else if(d.tono==='att')cl.push('ambra');
+  else if(d.tono==='muto')cl.push('muto');
+  if(chiave==='gas'&&!d.rosso)cl.push('largo');
+  const corpo = d.g ? gauge(d.g[0],d.g[1],d.g[2],d.g[3],d.tono)
+              : d.p!==undefined ? posto(d.p)
+              : `<div class="val num">${d.val}</div>`;
+  return `<div class="${cl.join(' ')}">
+    <div class="cima">${e.ico?`<span class="ico">${e.ico}</span>`:''}<span class="nome">${e.nome}</span></div>
+    ${corpo}
+    <div class="sotto">${d.sotto}</div>
+    <div class="stato ${d.tono}">${d.stato}</div>
+  </div>`;
+}
+
+function scena(nome){
+  const S=SCENE[nome];
+  document.querySelectorAll('.scene button').forEach(b=>b.classList.remove('attivo'));
+  document.getElementById('sc-'+nome).classList.add('attivo');
+  document.getElementById('quando').textContent=S.quando;
+
+  const v=document.getElementById('verdetto');
+  v.className='verdetto '+S.verdetto.tono;
+  v.innerHTML=`<div class="titolo">${S.verdetto.titolo}</div>
+    <p>${S.verdetto.testo}</p><p class="lega">${S.verdetto.lega}</p>`;
+
+  /* la famiglia che ha una tessera rossa sale in cima */
+  const accesa=FAMIGLIE.find(f=>f.chiavi.some(k=>S.s[k]&&S.s[k].rosso));
+  const ordine=accesa?[accesa,...FAMIGLIE.filter(f=>f!==accesa)]:FAMIGLIE;
+
+  document.getElementById('strumenti').innerHTML=ordine.map(f=>
+    `<section class="famiglia"><h2>${f.nome}</h2><div class="riga">${
+      f.chiavi.map(k=>card(k,S.s[k])).join('')}</div></section>`).join('');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+let tT=null;
+function toast(m){
+  const t=document.getElementById('toast');
+  t.textContent=m;t.classList.add('su');
+  clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('su'),3000);
+}
+
+scena('sereno');
+</script>
+</body>
+</html>
